@@ -5,7 +5,7 @@ Status as of 2026-12-03. Last push to GitHub: 2026-12-03 (after an
 
 ## Progress log
 
-**2026-12-03 — Phases 0-2 landed.**
+**2026-12-03 — Phases 0-3 landed.**
 
 - Phase 0: the uncommitted UI layer is on `main` (PR #11), PR #9 is closed as
   merged, the 9 stale branches are gone, README/CI/AGENTS.md added.
@@ -14,11 +14,19 @@ Status as of 2026-12-03. Last push to GitHub: 2026-12-03 (after an
 - Phase 2: the game loop now runs `dealing -> playing -> discussing -> voting ->
   ended` with a winner, 2+ players, server-validated actions and votes, and a
   single end-of-game message that reveals the cards.
-- Tests: 30 server tests, including a 3-client end-to-end game.
+- Phase 2 follow-up: `ServerAction.error` means rejections now reach the player
+  as a snack bar instead of only the server log.
+- Phase 3: player identity is no longer the socket. The client identifies with a
+  stable id (`ServerAction.identify`), a disconnect holds the seat for a grace
+  period, reconnecting reattaches the socket and re-sends lobby + game state,
+  and a turn nobody is connected for is skipped after `offlineTurnSkip`.
+- Tests: 42 server tests, including a 3-client end-to-end game, reconnect,
+  grace-period removal and offline turn skipping.
 
-Still open from Phase 2: an explicit error/feedback message in the protocol
-(invalid nickname, couldn't join, illegal action currently only reach a log).
-Phases 3-5 below are unchanged.
+Not done yet from Phase 3: the player id is held in memory only, so reloading
+the page/app starts a new identity (persisting it is a one-line follow-up once
+`shared_preferences` is added). Host controls — kick, cancel, play again — are
+still missing. Phases 4-5 below are unchanged.
 
 
 ## TL;DR

@@ -85,6 +85,18 @@ ServerSyncLobby _$ServerSyncLobbyFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$ServerSyncLobbyToJson(ServerSyncLobby instance) =>
     <String, dynamic>{'runtimeType': instance.$type};
 
+ServerIdentify _$ServerIdentifyFromJson(Map<String, dynamic> json) =>
+    ServerIdentify(
+      json['playerId'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$ServerIdentifyToJson(ServerIdentify instance) =>
+    <String, dynamic>{
+      'playerId': instance.playerId,
+      'runtimeType': instance.$type,
+    };
+
 ServerError _$ServerErrorFromJson(Map<String, dynamic> json) => ServerError(
   json['message'] as String,
   $type: json['runtimeType'] as String?,

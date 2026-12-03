@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:ultimate_server/domain/player/player_service.dart';
 import 'package:ultimate_shared/models/game_model.dart';
 import 'package:ultimate_shared/models/player_model.dart';
@@ -14,6 +15,13 @@ class MockPlayerService implements IPlayerService {
   @override
   Future<PlayerModel?> getPlayerById(String id) async {
     return _players[id];
+  }
+
+  @override
+  Future<PlayerModel?> getPlayerBySocketId(String socketId) async {
+    return _players.values.firstWhereOrNull(
+      (player) => player.socketId == socketId,
+    );
   }
 
   @override

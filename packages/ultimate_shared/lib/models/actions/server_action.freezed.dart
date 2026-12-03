@@ -44,6 +44,10 @@ ServerAction _$ServerActionFromJson(
           return ServerSyncLobby.fromJson(
             json
           );
+                case 'identify':
+          return ServerIdentify.fromJson(
+            json
+          );
                 case 'error':
           return ServerError.fromJson(
             json
@@ -110,7 +114,7 @@ extension ServerActionPatterns on ServerAction {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ServerCreateLobby value)?  createLobby,TResult Function( ServerJoinLobby value)?  joinLobby,TResult Function( ServerUpdateNickname value)?  updateNickname,TResult Function( ServerSetReady value)?  setReady,TResult Function( ServerLeaveLobby value)?  leaveLobby,TResult Function( ServerUpdateLobby value)?  updateLobby,TResult Function( ServerSyncLobby value)?  syncLobby,TResult Function( ServerError value)?  error,TResult Function( ServerUnknown value)?  unknown,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ServerCreateLobby value)?  createLobby,TResult Function( ServerJoinLobby value)?  joinLobby,TResult Function( ServerUpdateNickname value)?  updateNickname,TResult Function( ServerSetReady value)?  setReady,TResult Function( ServerLeaveLobby value)?  leaveLobby,TResult Function( ServerUpdateLobby value)?  updateLobby,TResult Function( ServerSyncLobby value)?  syncLobby,TResult Function( ServerIdentify value)?  identify,TResult Function( ServerError value)?  error,TResult Function( ServerUnknown value)?  unknown,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case ServerCreateLobby() when createLobby != null:
@@ -120,7 +124,8 @@ return updateNickname(_that);case ServerSetReady() when setReady != null:
 return setReady(_that);case ServerLeaveLobby() when leaveLobby != null:
 return leaveLobby(_that);case ServerUpdateLobby() when updateLobby != null:
 return updateLobby(_that);case ServerSyncLobby() when syncLobby != null:
-return syncLobby(_that);case ServerError() when error != null:
+return syncLobby(_that);case ServerIdentify() when identify != null:
+return identify(_that);case ServerError() when error != null:
 return error(_that);case ServerUnknown() when unknown != null:
 return unknown(_that);case _:
   return orElse();
@@ -140,7 +145,7 @@ return unknown(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ServerCreateLobby value)  createLobby,required TResult Function( ServerJoinLobby value)  joinLobby,required TResult Function( ServerUpdateNickname value)  updateNickname,required TResult Function( ServerSetReady value)  setReady,required TResult Function( ServerLeaveLobby value)  leaveLobby,required TResult Function( ServerUpdateLobby value)  updateLobby,required TResult Function( ServerSyncLobby value)  syncLobby,required TResult Function( ServerError value)  error,required TResult Function( ServerUnknown value)  unknown,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ServerCreateLobby value)  createLobby,required TResult Function( ServerJoinLobby value)  joinLobby,required TResult Function( ServerUpdateNickname value)  updateNickname,required TResult Function( ServerSetReady value)  setReady,required TResult Function( ServerLeaveLobby value)  leaveLobby,required TResult Function( ServerUpdateLobby value)  updateLobby,required TResult Function( ServerSyncLobby value)  syncLobby,required TResult Function( ServerIdentify value)  identify,required TResult Function( ServerError value)  error,required TResult Function( ServerUnknown value)  unknown,}){
 final _that = this;
 switch (_that) {
 case ServerCreateLobby():
@@ -150,7 +155,8 @@ return updateNickname(_that);case ServerSetReady():
 return setReady(_that);case ServerLeaveLobby():
 return leaveLobby(_that);case ServerUpdateLobby():
 return updateLobby(_that);case ServerSyncLobby():
-return syncLobby(_that);case ServerError():
+return syncLobby(_that);case ServerIdentify():
+return identify(_that);case ServerError():
 return error(_that);case ServerUnknown():
 return unknown(_that);}
 }
@@ -166,7 +172,7 @@ return unknown(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ServerCreateLobby value)?  createLobby,TResult? Function( ServerJoinLobby value)?  joinLobby,TResult? Function( ServerUpdateNickname value)?  updateNickname,TResult? Function( ServerSetReady value)?  setReady,TResult? Function( ServerLeaveLobby value)?  leaveLobby,TResult? Function( ServerUpdateLobby value)?  updateLobby,TResult? Function( ServerSyncLobby value)?  syncLobby,TResult? Function( ServerError value)?  error,TResult? Function( ServerUnknown value)?  unknown,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ServerCreateLobby value)?  createLobby,TResult? Function( ServerJoinLobby value)?  joinLobby,TResult? Function( ServerUpdateNickname value)?  updateNickname,TResult? Function( ServerSetReady value)?  setReady,TResult? Function( ServerLeaveLobby value)?  leaveLobby,TResult? Function( ServerUpdateLobby value)?  updateLobby,TResult? Function( ServerSyncLobby value)?  syncLobby,TResult? Function( ServerIdentify value)?  identify,TResult? Function( ServerError value)?  error,TResult? Function( ServerUnknown value)?  unknown,}){
 final _that = this;
 switch (_that) {
 case ServerCreateLobby() when createLobby != null:
@@ -176,7 +182,8 @@ return updateNickname(_that);case ServerSetReady() when setReady != null:
 return setReady(_that);case ServerLeaveLobby() when leaveLobby != null:
 return leaveLobby(_that);case ServerUpdateLobby() when updateLobby != null:
 return updateLobby(_that);case ServerSyncLobby() when syncLobby != null:
-return syncLobby(_that);case ServerError() when error != null:
+return syncLobby(_that);case ServerIdentify() when identify != null:
+return identify(_that);case ServerError() when error != null:
 return error(_that);case ServerUnknown() when unknown != null:
 return unknown(_that);case _:
   return null;
@@ -195,7 +202,7 @@ return unknown(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String nickname)?  createLobby,TResult Function( String nickname,  String roomCode)?  joinLobby,TResult Function( String nickname)?  updateNickname,TResult Function( bool isReady)?  setReady,TResult Function( String roomCode)?  leaveLobby,TResult Function( LobbyModel lobby)?  updateLobby,TResult Function()?  syncLobby,TResult Function( String message)?  error,TResult Function()?  unknown,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String nickname)?  createLobby,TResult Function( String nickname,  String roomCode)?  joinLobby,TResult Function( String nickname)?  updateNickname,TResult Function( bool isReady)?  setReady,TResult Function( String roomCode)?  leaveLobby,TResult Function( LobbyModel lobby)?  updateLobby,TResult Function()?  syncLobby,TResult Function( String playerId)?  identify,TResult Function( String message)?  error,TResult Function()?  unknown,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ServerCreateLobby() when createLobby != null:
 return createLobby(_that.nickname);case ServerJoinLobby() when joinLobby != null:
@@ -204,7 +211,8 @@ return updateNickname(_that.nickname);case ServerSetReady() when setReady != nul
 return setReady(_that.isReady);case ServerLeaveLobby() when leaveLobby != null:
 return leaveLobby(_that.roomCode);case ServerUpdateLobby() when updateLobby != null:
 return updateLobby(_that.lobby);case ServerSyncLobby() when syncLobby != null:
-return syncLobby();case ServerError() when error != null:
+return syncLobby();case ServerIdentify() when identify != null:
+return identify(_that.playerId);case ServerError() when error != null:
 return error(_that.message);case ServerUnknown() when unknown != null:
 return unknown();case _:
   return orElse();
@@ -224,7 +232,7 @@ return unknown();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String nickname)  createLobby,required TResult Function( String nickname,  String roomCode)  joinLobby,required TResult Function( String nickname)  updateNickname,required TResult Function( bool isReady)  setReady,required TResult Function( String roomCode)  leaveLobby,required TResult Function( LobbyModel lobby)  updateLobby,required TResult Function()  syncLobby,required TResult Function( String message)  error,required TResult Function()  unknown,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String nickname)  createLobby,required TResult Function( String nickname,  String roomCode)  joinLobby,required TResult Function( String nickname)  updateNickname,required TResult Function( bool isReady)  setReady,required TResult Function( String roomCode)  leaveLobby,required TResult Function( LobbyModel lobby)  updateLobby,required TResult Function()  syncLobby,required TResult Function( String playerId)  identify,required TResult Function( String message)  error,required TResult Function()  unknown,}) {final _that = this;
 switch (_that) {
 case ServerCreateLobby():
 return createLobby(_that.nickname);case ServerJoinLobby():
@@ -233,7 +241,8 @@ return updateNickname(_that.nickname);case ServerSetReady():
 return setReady(_that.isReady);case ServerLeaveLobby():
 return leaveLobby(_that.roomCode);case ServerUpdateLobby():
 return updateLobby(_that.lobby);case ServerSyncLobby():
-return syncLobby();case ServerError():
+return syncLobby();case ServerIdentify():
+return identify(_that.playerId);case ServerError():
 return error(_that.message);case ServerUnknown():
 return unknown();}
 }
@@ -249,7 +258,7 @@ return unknown();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String nickname)?  createLobby,TResult? Function( String nickname,  String roomCode)?  joinLobby,TResult? Function( String nickname)?  updateNickname,TResult? Function( bool isReady)?  setReady,TResult? Function( String roomCode)?  leaveLobby,TResult? Function( LobbyModel lobby)?  updateLobby,TResult? Function()?  syncLobby,TResult? Function( String message)?  error,TResult? Function()?  unknown,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String nickname)?  createLobby,TResult? Function( String nickname,  String roomCode)?  joinLobby,TResult? Function( String nickname)?  updateNickname,TResult? Function( bool isReady)?  setReady,TResult? Function( String roomCode)?  leaveLobby,TResult? Function( LobbyModel lobby)?  updateLobby,TResult? Function()?  syncLobby,TResult? Function( String playerId)?  identify,TResult? Function( String message)?  error,TResult? Function()?  unknown,}) {final _that = this;
 switch (_that) {
 case ServerCreateLobby() when createLobby != null:
 return createLobby(_that.nickname);case ServerJoinLobby() when joinLobby != null:
@@ -258,7 +267,8 @@ return updateNickname(_that.nickname);case ServerSetReady() when setReady != nul
 return setReady(_that.isReady);case ServerLeaveLobby() when leaveLobby != null:
 return leaveLobby(_that.roomCode);case ServerUpdateLobby() when updateLobby != null:
 return updateLobby(_that.lobby);case ServerSyncLobby() when syncLobby != null:
-return syncLobby();case ServerError() when error != null:
+return syncLobby();case ServerIdentify() when identify != null:
+return identify(_that.playerId);case ServerError() when error != null:
 return error(_that.message);case ServerUnknown() when unknown != null:
 return unknown();case _:
   return null;
@@ -767,6 +777,81 @@ String toString() {
 
 
 
+
+/// @nodoc
+@JsonSerializable()
+
+class ServerIdentify implements ServerAction {
+  const ServerIdentify(this.playerId, { String? $type}): $type = $type ?? 'identify';
+  factory ServerIdentify.fromJson(Map<String, dynamic> json) => _$ServerIdentifyFromJson(json);
+
+ final  String playerId;
+
+@JsonKey(name: 'runtimeType')
+final String $type;
+
+
+/// Create a copy of ServerAction
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ServerIdentifyCopyWith<ServerIdentify> get copyWith => _$ServerIdentifyCopyWithImpl<ServerIdentify>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$ServerIdentifyToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerIdentify&&(identical(other.playerId, playerId) || other.playerId == playerId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,playerId);
+}
+
+@override
+String toString() {
+    return 'ServerAction.identify(playerId: $playerId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ServerIdentifyCopyWith<$Res> implements $ServerActionCopyWith<$Res> {
+  factory $ServerIdentifyCopyWith(ServerIdentify value, $Res Function(ServerIdentify) _then) = _$ServerIdentifyCopyWithImpl;
+@useResult
+$Res call({
+ String playerId
+});
+
+
+
+
+}
+/// @nodoc
+class _$ServerIdentifyCopyWithImpl<$Res>
+    implements $ServerIdentifyCopyWith<$Res> {
+  _$ServerIdentifyCopyWithImpl(this._self, this._then);
+
+  final ServerIdentify _self;
+  final $Res Function(ServerIdentify) _then;
+
+/// Create a copy of ServerAction
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? playerId = null,}) {
+  return _then(ServerIdentify(
+null == playerId ? _self.playerId : playerId // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
 
 /// @nodoc
 @JsonSerializable()

@@ -47,9 +47,9 @@ extension GameActionHandlers on ServerHandler {
   Future<({PlayerModel player, GameModel game})?> _resolve(
     WebSocketChannel socket,
   ) async {
-    final player = await playerService.getPlayerById(socket.id);
+    final player = await _playerFor(socket);
     if (player == null) {
-      logger.severe("Player with ID '${socket.id}' not found");
+      logger.severe("No player for socket '${socket.id}'");
       return null;
     }
 
@@ -114,9 +114,9 @@ extension GameActionHandlers on ServerHandler {
   }
 
   Future<void> _handleStartGame(WebSocketChannel socket) async {
-    final player = await playerService.getPlayerById(socket.id);
+    final player = await _playerFor(socket);
     if (player == null) {
-      logger.severe("Player with ID '${socket.id}' not found");
+      logger.severe("No player for socket '${socket.id}'");
       return;
     }
     await _startGame(player.roomCode);
@@ -347,6 +347,7 @@ extension GameActionHandlers on ServerHandler {
     final updated = game.copyWith(currentTurnIndex: nextTurnIndex);
     await gameService.updateGame(updated);
     await _broadcastGameUpdate(updated);
+    await _skipOfflineTurns(updated.id);
   }
 
   Future<void> _transitionToPlaying(GameModel game) async {
@@ -445,13 +446,59 @@ extension GameActionHandlers on ServerHandler {
     await _broadcastGameUpdate(ended);
   }
 
+  /// If nobody in the current turn is connected, schedules a skip so the game
+  /// cannot stall on a phone that went away.
+  Future<void> _skipOfflineTurns(String gameId) async {
+    final game = await gameService.getGameById(gameId);
+    if (game == null || game.state != GameState.playing) return;
+
+    final turnIds = GameHelpers.getCurrentTurnPlayerIds(game);
+    if (turnIds.isEmpty) return;
+
+    final online = await _onlinePlayerIds();
+    if (turnIds.any(online.contains)) return;
+
+    logger.info("Turn $turnIds has no connected players; skipping shortly");
+    _startPhaseTimer(
+      gameId,
+      timings.offlineTurnSkip,
+      () => _skipTurn(gameId, turnIds),
+    );
+  }
+
+  Future<void> _skipTurn(String gameId, Set<String> playerIds) async {
+    final game = await gameService.getGameById(gameId);
+    if (game == null || game.state != GameState.playing) return;
+
+    if (!GameHelpers.getCurrentTurnPlayerIds(game).containsAll(playerIds)) {
+      return;
+    }
+
+    // They may have reconnected while the timer was pending.
+    final online = await _onlinePlayerIds();
+    if (playerIds.any(online.contains)) return;
+
+    logger.info("Skipping turn of disconnected players $playerIds");
+    await _advanceTurn(game);
+  }
+
+  Future<Set<String>> _onlinePlayerIds() async {
+    final players = await playerService.getAllPlayers();
+    return players
+        .where((player) => player.isOnline)
+        .map((player) => player.id)
+        .toSet();
+  }
+
   /// Projects [game] for every player in it and sends it to their socket.
   Future<void> _broadcastGameUpdate(GameModel game) async {
     final players = await playerService.getAllPlayers();
     final gamePlayers = players.where((p) => p.roomCode == game.id).toList();
 
     for (final player in gamePlayers) {
-      final socket = await socketService.getSocketById(player.id);
+      final socketId = player.socketId;
+      if (socketId == null) continue;
+      final socket = await socketService.getSocketById(socketId);
       if (socket == null) continue;
 
       socket.send(

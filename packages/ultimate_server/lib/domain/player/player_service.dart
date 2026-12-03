@@ -11,6 +11,10 @@ IPlayerService playerService(Ref ref) => MockPlayerService();
 abstract interface class IPlayerService {
   Future<PlayerModel?> getPlayerById(String id);
 
+  /// Looks a player up by their current socket. Returns null for sockets that
+  /// have not joined anything.
+  Future<PlayerModel?> getPlayerBySocketId(String socketId);
+
   Future<void> addPlayer(PlayerModel player);
 
   Future<void> removePlayerById(String id);
