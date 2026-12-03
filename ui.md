@@ -11,11 +11,13 @@ This file documents the UI implementation plan for the game client.
 ## Game States & UI
 
 ### 1. Dealing State
+
 - Show player's card (face up)
 - Show all other players as unknown
 - Show "Waiting for players..." indicator
 
 ### 2. Playing State (Night Phase)
+
 Each player takes turns based on their card. The UI needs:
 
 **Active Turn UI:**
@@ -37,17 +39,20 @@ Each player takes turns based on their card. The UI needs:
 - Sleep: Dim the screen, show action complete
 
 ### 3. Discussion State (Day Phase)
+
 - Show "Time to discuss!" header with countdown
 - All cards are hidden (show as unknown)
 - Chat/text area for discussion (future feature)
 - "Vote" button becomes active
 
 ### 4. Voting State
+
 - Show voting UI with player list
 - Each player selects who they think is a Blu Spy
 - Show "Vote submitted" after voting
 
 ### 5. Ended State
+
 - Show winner announcement: "Team Wins!" or "Blu Spy Wins!"
 - Show all revealed cards
 - "Play Again" button (future feature)
@@ -55,28 +60,34 @@ Each player takes turns based on their card. The UI needs:
 ## Components to Implement
 
 ### ActionDialog
+
 - Base dialog for executing card actions
 - Sub-types:
   - `PlayerSelectDialog` - Select another player
   - `RiverCardSelectDialog` - Select from middle cards
 
 ### TimerWidget
+
 - Countdown timer for discussion phase
 - Shows remaining time in seconds
 
 ### VoteWidget
+
 - Player selection grid for voting
 - Disabled after vote submitted
 
 ### GameStateBanner
+
 - Shows current game state
 - Animated transitions between states
 
 ### CardRevealWidget
+
 - Animated card flip for reveal
 - Used for end game card reveal
 
 ### WinnerDialog
+
 - Modal showing winner
 - Confetti animation for team win
 - Different animation for Blu Spy win

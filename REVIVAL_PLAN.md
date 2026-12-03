@@ -275,6 +275,26 @@ socket, and the 2 existing tests pass — before touching any game logic.
 
 ---
 
+### CodeRabbit review on PR #9 — dispositions
+
+The only substantive automated review in the repo's history is the one on PR #9
+(10 inline comments). The later PRs were merged faster than the review ran, so
+they only contain CodeRabbit's boilerplate comment. Status of each finding:
+
+| # | Finding | Status |
+|---|---------|--------|
+| 1 | `_currentTurnCompletions` / `_dealingCompletions` are module-level and lost on restart | Moved onto `ServerHandler`; not persisted. The whole store is in-memory (`Mock*Service`), so persisting these two maps alone would gain nothing — revisit with Phase 4 persistence. |
+| 2 | `_handleEndTurn` accepts players who are not in the current turn | Fixed — `_requireTurn` rejects anyone outside `turns[currentTurnIndex]`. |
+| 3 | `_handleWakeUp` has an unused `playerIds` parameter | Fixed by deletion — wake/sleep is now a single projection broadcast. |
+| 4 | `_handleVote` doesn't check state, target membership, or self-votes | Fixed — all three, plus idempotency. |
+| 5 | `_broadcastStateUpdate` re-reads the game inside the player loop | Fixed by deletion — state changes are one `_broadcastGameUpdate(game)` call. |
+| 6 | `_broadcastWinner` re-reads the game inside the player loop | Fixed by deletion — state, winner and revealed cards ship in one message. |
+| 7 | `calculateWinner` returns `Winner?` but never returns null | Fixed — returns non-nullable `Winner`. |
+| 8 | Default lobby deck is too small for 3+ players | Fixed differently: the lobby deck stays configurable, `createGameFromLobby` validates it and falls back to `deckForPlayers(n)`, and the lobby returns to `waiting` instead of throwing inside a timer. |
+| 9 | `ui.md` headings missing a blank line (MD022) | Fixed. |
+| 10 | `ui.md` missing a trailing newline (MD047) | Fixed. |
+
+
 ## The plan
 
 ### Phase 0 — Protect the work (do this first, ~1h)
