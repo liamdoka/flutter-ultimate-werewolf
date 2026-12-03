@@ -28,6 +28,8 @@ class GameScreen extends ConsumerStatefulWidget {
 }
 
 class _GameScreenState extends ConsumerState<GameScreen> {
+  bool _winnerDialogShown = false;
+
   @override
   Widget build(BuildContext context) {
     final client = ref.watch(clientProvider);
@@ -39,7 +41,10 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       return const SizedBox.shrink();
     }
 
-    if (game.state == GameState.ended && game.winner != null) {
+    if (game.state == GameState.ended &&
+        game.winner != null &&
+        !_winnerDialogShown) {
+      _winnerDialogShown = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         showDialog<void>(
           context: context,
@@ -310,7 +315,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           builder: (context) => PlayerSelectDialog(
             title: label,
             players: lobby.players
-                .where((p) => p.id != player.nickname)
+                .where((p) => p.id != player.id)
                 .map(
                   (p) =>
                       PlayerSelectOption(playerId: p.id, nickname: p.nickname),
@@ -340,7 +345,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
           builder: (context) => PlayerSelectDialog(
             title: "Swap Players (Select first)",
             players: lobby.players
-                .where((p) => p.id != player.nickname)
+                .where((p) => p.id != player.id)
                 .map(
                   (p) =>
                       PlayerSelectOption(playerId: p.id, nickname: p.nickname),
@@ -353,7 +358,7 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                 builder: (context) => PlayerSelectDialog(
                   title: "Swap Players (Select second)",
                   players: lobby.players
-                      .where((p) => p.id != player.nickname && p.id != first)
+                      .where((p) => p.id != player.id && p.id != first)
                       .map(
                         (p) => PlayerSelectOption(
                           playerId: p.id,

@@ -37,6 +37,10 @@ _GameModel _$GameModelFromJson(Map<String, dynamic> json) => _GameModel(
       $enumDecodeNullable(_$GameStateEnumMap, json['state']) ??
       GameState.dealing,
   currentTurnIndex: (json['currentTurnIndex'] as num?)?.toInt() ?? 0,
+  discussionEndsAt: json['discussionEndsAt'] == null
+      ? null
+      : DateTime.parse(json['discussionEndsAt'] as String),
+  winner: $enumDecodeNullable(_$WinnerEnumMap, json['winner']),
 );
 
 Map<String, dynamic> _$GameModelToJson(
@@ -54,6 +58,8 @@ Map<String, dynamic> _$GameModelToJson(
   'votes': instance.votes,
   'state': _$GameStateEnumMap[instance.state]!,
   'currentTurnIndex': instance.currentTurnIndex,
+  'discussionEndsAt': instance.discussionEndsAt?.toIso8601String(),
+  'winner': _$WinnerEnumMap[instance.winner],
 };
 
 const _$GameCardEnumMap = {
@@ -76,6 +82,8 @@ const _$GameStateEnumMap = {
   GameState.ended: 'ended',
 };
 
+const _$WinnerEnumMap = {Winner.team: 'team', Winner.bluSpy: 'bluSpy'};
+
 _PlayerGameModel _$PlayerGameModelFromJson(Map<String, dynamic> json) =>
     _PlayerGameModel(
       gameId: json['gameId'] as String,
@@ -94,7 +102,6 @@ _PlayerGameModel _$PlayerGameModelFromJson(Map<String, dynamic> json) =>
           $enumDecodeNullable(_$GameStateEnumMap, json['state']) ??
           GameState.dealing,
       isPlayerTurn: json['isPlayerTurn'] as bool? ?? false,
-      actionInProgress: json['actionInProgress'] as bool? ?? false,
       discussionTimeRemaining:
           (json['discussionTimeRemaining'] as num?)?.toInt() ?? 0,
       hasVoted: json['hasVoted'] as bool? ?? false,
@@ -112,10 +119,7 @@ Map<String, dynamic> _$PlayerGameModelToJson(
   'riverCards': instance.riverCards.map((e) => _$GameCardEnumMap[e]!).toList(),
   'state': _$GameStateEnumMap[instance.state]!,
   'isPlayerTurn': instance.isPlayerTurn,
-  'actionInProgress': instance.actionInProgress,
   'discussionTimeRemaining': instance.discussionTimeRemaining,
   'hasVoted': instance.hasVoted,
   'winner': _$WinnerEnumMap[instance.winner],
 };
-
-const _$WinnerEnumMap = {Winner.team: 'team', Winner.bluSpy: 'bluSpy'};

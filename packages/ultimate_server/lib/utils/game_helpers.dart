@@ -33,27 +33,44 @@ abstract class GameHelpers {
     return list;
   }
 
-  /// Create a game and shuffle the cards.
+  /// The default deck for a lobby of [playerCount] players: exactly one Blu Spy
+  /// and enough Soldiers to fill the player cards plus the river.
+  static List<GameCard> deckForPlayers(int playerCount) {
+    final soldiers =
+        playerCount + UltimateNumbers.riverCards - 1; // one card is the spy
+    return [GameCard.bluSpy, ...List.filled(soldiers, GameCard.soldier)];
+  }
+
+  /// Creates a game from a lobby, dealing one card per player and exactly
+  /// [UltimateNumbers.riverCards] cards to the river.
+  ///
+  /// The Blu Spy is always dealt to a player (never to the river). If the
+  /// lobby's deck is too small for the player count, [deckForPlayers] is used
+  /// instead so a lobby can always start.
   static GameModel createGameFromLobby(LobbyModel lobby) {
-    final minCards = lobby.players.length + UltimateNumbers.riverCards;
-    if (lobby.deck.length < minCards) throw ArgumentError("Not enough cards");
-
-    final shuffledPlayers = lobby.players.shuffled();
-    final shuffledCards = lobby.deck.sublist(1).shuffled()
-      ..insert(0, GameCard.bluSpy);
-
-    final startCards = <String, GameCard>{};
-    final riverCards = <GameCard>[];
-
-    for (var i = 0; i < shuffledCards.length; i++) {
-      final card = shuffledCards[i];
-      if (i < shuffledPlayers.length) {
-        final player = shuffledPlayers[i];
-        startCards[player.id] = card;
-      } else {
-        riverCards.add(card);
-      }
+    if (lobby.players.length < 2) {
+      throw ArgumentError('A game needs at least 2 players');
     }
+
+    final deck = _deckFor(lobby);
+    final players = lobby.players.shuffled();
+
+    // Take the Blu Spy out of the deck and hand it to a random player.
+    final remaining = List<GameCard>.of(deck)..remove(GameCard.bluSpy);
+    remaining.shuffle();
+
+    final spyHolder = players.first;
+    final startCards = <String, GameCard>{spyHolder.id: GameCard.bluSpy};
+
+    var next = 0;
+    for (final player in players.skip(1)) {
+      startCards[player.id] = remaining[next++];
+    }
+
+    final riverCards = remaining
+        .skip(next)
+        .take(UltimateNumbers.riverCards)
+        .toList();
 
     return GameModel(
       id: lobby.id,
@@ -64,44 +81,23 @@ abstract class GameHelpers {
     );
   }
 
-  /// Different players will need to be able to see different things.
-  /// Each player starts be being able to see only their own card.
-  static PlayerGameModel getInitialPlayerGameModel({
-    required GameModel game,
-    required PlayerModel player,
-  }) {
-    final playerCard = game.startCards[player.id];
-    if (playerCard == null) {
-      throw Exception('Player ${player.id} is not in game ${game.id}');
+  static List<GameCard> _deckFor(LobbyModel lobby) {
+    final required = lobby.players.length + UltimateNumbers.riverCards;
+    final deck = lobby.deck.length >= required
+        ? lobby.deck
+        : deckForPlayers(lobby.players.length);
+
+    if (!deck.contains(GameCard.bluSpy)) {
+      throw ArgumentError('Deck must contain a Blu Spy');
     }
 
-    final playerCards = game.startCards.map(
-      (id, card) => MapEntry(id, GameCard.unknown),
-    );
-    playerCards[player.id] = playerCard;
-
-    final isPlayerTurn = _isPlayerTurn(game, player.id);
-
-    final playerGame = PlayerGameModel(
-      gameId: game.id,
-      playerId: player.id,
-      riverCards: List.generate(
-        game.riverCards.length,
-        (_) => GameCard.unknown,
-      ),
-      playerCards: playerCards,
-      state: game.state,
-      isPlayerTurn: isPlayerTurn,
-    );
-
-    return playerGame;
+    return deck;
   }
 
-  static bool _isPlayerTurn(GameModel game, String playerId) {
+  static bool isPlayerTurn(GameModel game, String playerId) {
     if (game.state != GameState.playing) return false;
     if (game.currentTurnIndex >= game.turns.length) return false;
-    final currentTurn = game.turns[game.currentTurnIndex];
-    return currentTurn.contains(playerId);
+    return game.turns[game.currentTurnIndex].contains(playerId);
   }
 
   static Set<String> getCurrentTurnPlayerIds(GameModel game) {
@@ -109,20 +105,78 @@ abstract class GameHelpers {
     return game.turns[game.currentTurnIndex];
   }
 
-  static Winner? calculateWinner(GameModel game) {
-    final bluSpyIds = game.startCards.entries
-        .where((e) => e.value == GameCard.bluSpy)
-        .map((e) => e.key)
-        .toSet();
+  /// Whether [player] may perform one of their card's actions right now.
+  static bool canAct(GameModel game, String playerId) {
+    if (game.state != GameState.playing) return false;
+    return isPlayerTurn(game, playerId);
+  }
 
-    final votedOutBluSpies = <String>{};
-    for (final votedPlayerId in game.votes.values) {
-      if (bluSpyIds.contains(votedPlayerId)) {
-        votedOutBluSpies.add(votedPlayerId);
-      }
+  /// The majority-voted player decides the game: if they are a Blu Spy the
+  /// team wins, otherwise the Blu Spy wins. A tie, or no votes at all, means
+  /// nobody was voted out and the Blu Spy wins.
+  static Winner calculateWinner(GameModel game) {
+    if (game.votes.isEmpty) return Winner.bluSpy;
+
+    final counts = <String, int>{};
+    for (final target in game.votes.values) {
+      counts.update(target, (count) => count + 1, ifAbsent: () => 1);
     }
 
-    if (votedOutBluSpies.isNotEmpty) return Winner.team;
-    return Winner.bluSpy;
+    final highest = counts.values.reduce((a, b) => a > b ? a : b);
+    final mostVoted = counts.entries
+        .where((entry) => entry.value == highest)
+        .map((entry) => entry.key)
+        .toList();
+
+    if (mostVoted.length != 1) return Winner.bluSpy;
+
+    return game.startCards[mostVoted.single] == GameCard.bluSpy
+        ? Winner.team
+        : Winner.bluSpy;
+  }
+
+  /// What [player] is allowed to see of [game].
+  ///
+  /// Players only see their own card until the game ends, at which point every
+  /// card and the river are revealed.
+  static PlayerGameModel getPlayerGameModel({
+    required GameModel game,
+    required PlayerModel player,
+  }) {
+    final playerCard = game.startCards[player.id];
+    if (playerCard == null) {
+      throw ArgumentError('Player ${player.id} is not in game ${game.id}');
+    }
+
+    final revealed = game.state == GameState.ended;
+
+    final playerCards = game.startCards.map(
+      (id, card) =>
+          MapEntry(id, revealed || id == player.id ? card : GameCard.unknown),
+    );
+
+    final riverCards = game.riverCards
+        .map((card) => revealed ? card : GameCard.unknown)
+        .toList();
+
+    return PlayerGameModel(
+      gameId: game.id,
+      playerId: player.id,
+      playerCards: playerCards,
+      riverCards: riverCards,
+      state: game.state,
+      isPlayerTurn: isPlayerTurn(game, player.id),
+      discussionTimeRemaining: discussionTimeRemaining(game),
+      hasVoted: game.votes.containsKey(player.id),
+      winner: game.winner,
+    );
+  }
+
+  /// Seconds left in the discussion phase, or 0 outside of it.
+  static int discussionTimeRemaining(GameModel game) {
+    final endsAt = game.discussionEndsAt;
+    if (endsAt == null) return 0;
+    final remaining = endsAt.difference(DateTime.now()).inSeconds;
+    return remaining < 0 ? 0 : remaining;
   }
 }

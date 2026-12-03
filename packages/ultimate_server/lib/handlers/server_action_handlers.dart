@@ -1,7 +1,7 @@
 part of 'handlers.dart';
 
 extension ServerActionHandlers on ServerHandler {
-  void _handleServerAction(
+  Future<void> _handleServerAction(
     ServerAction action, {
     required WebSocketChannel socket,
   }) async {
@@ -15,7 +15,7 @@ extension ServerActionHandlers on ServerHandler {
           return;
         }
         final lobby = await lobbyService.createLobby();
-        _addPlayerToLobby(
+        await _addPlayerToLobby(
           socket: socket,
           lobby: lobby,
           nickname: validatedNickname,
@@ -42,7 +42,7 @@ extension ServerActionHandlers on ServerHandler {
           logger.warning("Cannot join lobby in state: ${lobby.state}");
           return;
         }
-        _addPlayerToLobby(
+        await _addPlayerToLobby(
           socket: socket,
           lobby: lobby,
           nickname: validatedNickname,
@@ -126,14 +126,11 @@ extension ServerActionHandlers on ServerHandler {
           await lobbyService.updateLobby(
             lobby.copyWith(state: LobbyState.starting),
           );
-          _lobbyStartTimers[lobby.id] = Timer(
-            UltimateDurations.lobbyCountdown,
-            () {
-              logger.info("Starting game for lobby ${lobby.id}");
-              _startGame(lobby.id);
-              _lobbyStartTimers.remove(lobby.id);
-            },
-          );
+          _lobbyStartTimers[lobby.id] = Timer(timings.lobbyCountdown, () {
+            logger.info("Starting game for lobby ${lobby.id}");
+            _lobbyStartTimers.remove(lobby.id);
+            unawaited(_startGame(lobby.id));
+          });
         } else if (lobby.state != LobbyState.waiting) {
           await lobbyService.updateLobby(
             lobby.copyWith(state: LobbyState.waiting),
@@ -161,11 +158,26 @@ extension ServerActionHandlers on ServerHandler {
       return;
     }
 
-    if (lobby.state case LobbyState.running) return;
-    await lobbyService.updateLobby(lobby.copyWith(state: LobbyState.running));
+    if (lobby.state == LobbyState.running) return;
 
-    final game = GameHelpers.createGameFromLobby(lobby);
+    if (lobby.players.length < 2) {
+      logger.warning("Lobby '$lobbyId' needs at least 2 players to start");
+      await lobbyService.updateLobby(lobby.copyWith(state: LobbyState.waiting));
+      return;
+    }
+
+    final GameModel game;
+    try {
+      game = GameHelpers.createGameFromLobby(lobby);
+    } on ArgumentError catch (error) {
+      // Never leave a lobby marked as running without a game behind it.
+      logger.severe("Cannot start game for lobby '$lobbyId': ${error.message}");
+      await lobbyService.updateLobby(lobby.copyWith(state: LobbyState.waiting));
+      return;
+    }
+
     await gameService.updateGame(game);
+    await lobbyService.updateLobby(lobby.copyWith(state: LobbyState.running));
   }
 
   Future<void> _addPlayerToLobby({
@@ -212,6 +224,7 @@ extension ServerActionHandlers on ServerHandler {
 
     _lobbyStartTimers[player.roomCode]?.cancel();
     _lobbyStartTimers.remove(player.roomCode);
+    _cancelPhaseTimer(player.roomCode);
 
     await subscriptionManager.clear(socket.id);
     await socketService.removeSocketById(socket.id);
