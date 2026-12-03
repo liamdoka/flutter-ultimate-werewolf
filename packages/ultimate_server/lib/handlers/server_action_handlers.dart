@@ -11,7 +11,7 @@ extension ServerActionHandlers on ServerHandler {
       case ServerCreateLobby(:final nickname):
         final validatedNickname = _validateNickname(nickname);
         if (validatedNickname == null) {
-          logger.warning("Invalid nickname: $nickname");
+          _replyError(socket, _nicknameError);
           return;
         }
         final lobby = await lobbyService.createLobby();
@@ -24,22 +24,22 @@ extension ServerActionHandlers on ServerHandler {
       case ServerJoinLobby(:final nickname, :final roomCode):
         final validatedNickname = _validateNickname(nickname);
         if (validatedNickname == null) {
-          logger.warning("Invalid nickname: $nickname");
+          _replyError(socket, _nicknameError);
           return;
         }
         final validatedRoomCode = _validateRoomCode(roomCode);
         if (validatedRoomCode == null) {
-          logger.warning("Invalid room code: $roomCode");
+          _replyError(socket, 'Room codes are six digits');
           return;
         }
         final lobby = await lobbyService.getLobbyById(validatedRoomCode);
         if (lobby == null) {
-          logger.severe("Lobby with ID '$validatedRoomCode' not found");
+          _replyError(socket, "No game with code $validatedRoomCode");
           return;
         }
         if (lobby.state != LobbyState.waiting &&
             lobby.state != LobbyState.starting) {
-          logger.warning("Cannot join lobby in state: ${lobby.state}");
+          _replyError(socket, 'That game has already started');
           return;
         }
         await _addPlayerToLobby(
@@ -69,6 +69,9 @@ extension ServerActionHandlers on ServerHandler {
       case ServerUnknown():
         logger.warning("Unknown server action");
 
+      case ServerError():
+        logger.warning("Ignoring server-only error action from '${socket.id}'");
+
       case ServerUpdateNickname(:final nickname):
         final player = await playerService.getPlayerById(socket.id);
         if (player == null) {
@@ -83,9 +86,7 @@ extension ServerActionHandlers on ServerHandler {
         }
 
         if (lobby.players.any((p) => p.nickname == nickname)) {
-          logger.severe(
-            "Player with nickname '$nickname' already in lobby '${lobby.id}'",
-          );
+          _replyError(socket, 'That nickname is already taken');
           return;
         }
 
@@ -139,6 +140,9 @@ extension ServerActionHandlers on ServerHandler {
     }
   }
 
+  static const _nicknameError =
+      'Nicknames are 1-20 letters, numbers or underscores';
+
   String? _validateNickname(String nickname) {
     if (nickname.isEmpty || nickname.length > 20) return null;
     if (!RegExp(r'^[a-zA-Z0-9_]+$').hasMatch(nickname)) return null;
@@ -186,9 +190,7 @@ extension ServerActionHandlers on ServerHandler {
     required String nickname,
   }) async {
     if (lobby.players.any((p) => p.nickname == nickname)) {
-      logger.severe(
-        "Player with nickname '$nickname' already in lobby '${lobby.id}'",
-      );
+      _replyError(socket, 'That nickname is already taken');
       return;
     }
 

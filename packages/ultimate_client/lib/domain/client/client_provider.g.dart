@@ -40,7 +40,7 @@ final class ClientProvider extends $NotifierProvider<Client, ClientModel> {
   }
 }
 
-String _$clientHash() => r'69fe5dc78bcb7dbc9ae8741a0972e1d6e3c3d18d';
+String _$clientHash() => r'0cf8e6bbfb43806c81d764b1f8e9c1039e54af39';
 
 abstract class _$Client extends $Notifier<ClientModel> {
   ClientModel build();

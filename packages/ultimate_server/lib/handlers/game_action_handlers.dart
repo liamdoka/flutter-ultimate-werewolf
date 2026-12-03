@@ -55,7 +55,7 @@ extension GameActionHandlers on ServerHandler {
 
     final game = await gameService.getGameById(player.roomCode);
     if (game == null) {
-      logger.severe("Game with ID '${player.roomCode}' not found");
+      _replyError(socket, 'That game no longer exists');
       return null;
     }
 
@@ -64,16 +64,21 @@ extension GameActionHandlers on ServerHandler {
 
   /// True when [player] may use a card action: the game is in the playing
   /// phase and it is this player's turn.
-  bool _requireTurn(GameModel game, PlayerModel player, GameAction action) {
-    if (!GameHelpers.canAct(game, player.id)) {
-      logger.warning(
-        "Ignoring $action from '${player.id}': "
-        "state is ${game.state.name}, "
-        "turn ${game.currentTurnIndex}/${game.turns.length}",
-      );
-      return false;
-    }
-    return true;
+  bool _requireTurn(
+    WebSocketChannel socket,
+    GameModel game,
+    PlayerModel player,
+    GameAction action,
+  ) {
+    if (GameHelpers.canAct(game, player.id)) return true;
+
+    _replyError(
+      socket,
+      game.state == GameState.playing
+          ? "It's not your turn yet"
+          : "You can't do that right now",
+    );
+    return false;
   }
 
   bool _isParticipant(GameModel game, String playerId) =>
@@ -144,6 +149,7 @@ extension GameActionHandlers on ServerHandler {
     final (:player, :game) = context;
 
     if (!_requireTurn(
+      socket,
       game,
       player,
       const GameAction.checkCard(GameCard.unknown),
@@ -167,13 +173,14 @@ extension GameActionHandlers on ServerHandler {
     if (context == null) return;
     final (:player, :game) = context;
 
-    if (!_requireTurn(game, player, GameAction.checkRiver(indices))) return;
+    if (!_requireTurn(socket, game, player, GameAction.checkRiver(indices)))
+      return;
 
     final valid = indices
         .where((index) => index >= 0 && index < game.riverCards.length)
         .toSet();
     if (valid.isEmpty) {
-      logger.warning("Ignoring checkRiver from '${player.id}': $indices");
+      _replyError(socket, 'Pick a card from the middle');
       return;
     }
 
@@ -196,10 +203,11 @@ extension GameActionHandlers on ServerHandler {
     if (context == null) return;
     final (:player, :game) = context;
 
-    if (!_requireTurn(game, player, GameAction.assumeForm(target))) return;
+    if (!_requireTurn(socket, game, player, GameAction.assumeForm(target)))
+      return;
 
     if (target == player.id || !_isParticipant(game, target)) {
-      logger.warning("Ignoring assumeForm from '${player.id}' to '$target'");
+      _replyError(socket, 'Pick another player');
       return;
     }
 
@@ -224,7 +232,8 @@ extension GameActionHandlers on ServerHandler {
     if (context == null) return;
     final (:player, :game) = context;
 
-    if (!_requireTurn(game, player, GameAction.swapWithPlayer(target))) return;
+    if (!_requireTurn(socket, game, player, GameAction.swapWithPlayer(target)))
+      return;
 
     if (target == player.id || !_isParticipant(game, target)) {
       logger.warning(
@@ -249,7 +258,8 @@ extension GameActionHandlers on ServerHandler {
     if (context == null) return;
     final (:player, :game) = context;
 
-    if (!_requireTurn(game, player, GameAction.swapWithRiver(index))) return;
+    if (!_requireTurn(socket, game, player, GameAction.swapWithRiver(index)))
+      return;
 
     if (index < 0 || index >= game.riverCards.length) {
       logger.warning(
@@ -282,7 +292,12 @@ extension GameActionHandlers on ServerHandler {
     if (context == null) return;
     final (:player, :game) = context;
 
-    if (!_requireTurn(game, player, GameAction.swapOtherPlayers(players))) {
+    if (!_requireTurn(
+      socket,
+      game,
+      player,
+      GameAction.swapOtherPlayers(players),
+    )) {
       return;
     }
 
@@ -309,7 +324,7 @@ extension GameActionHandlers on ServerHandler {
     if (context == null) return;
     final (:player, :game) = context;
 
-    if (!_requireTurn(game, player, const GameAction.endTurn())) return;
+    if (!_requireTurn(socket, game, player, const GameAction.endTurn())) return;
 
     final turnPlayerIds = GameHelpers.getCurrentTurnPlayerIds(game);
     final completions = _currentTurnCompletions.putIfAbsent(game.id, () => {});
@@ -380,17 +395,20 @@ extension GameActionHandlers on ServerHandler {
     final (:player, :game) = context;
 
     if (game.state != GameState.voting) {
-      logger.warning(
-        "Ignoring vote from '${player.id}': state is ${game.state.name}",
+      _replyError(
+        socket,
+        game.state == GameState.ended
+            ? 'This game is already over'
+            : 'Voting has not started yet',
       );
       return;
     }
     if (target == player.id) {
-      logger.warning("Ignoring self-vote from '${player.id}'");
+      _replyError(socket, "You can't vote for yourself");
       return;
     }
     if (!_isParticipant(game, target)) {
-      logger.warning("Ignoring vote from '${player.id}' for '$target'");
+      _replyError(socket, 'That player is not in this game');
       return;
     }
     if (game.votes[player.id] == target) return;

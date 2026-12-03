@@ -112,14 +112,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ],
             ),
           ),
-          FilledButton(
-            onPressed: () {
-              ref
-                  .read(clientProvider.notifier)
-                  .sendServerAction(const ServerAction.unknown());
-            },
-            child: const Text("Send unknown"),
-          ),
         ],
       ),
     );

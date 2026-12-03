@@ -22,6 +22,10 @@ sealed class ServerAction with _$ServerAction {
 
   const factory ServerAction.syncLobby() = ServerSyncLobby;
 
+  /// Something the player did could not be done. The client shows this to the
+  /// player; it is never a raw internal error.
+  const factory ServerAction.error(String message) = ServerError;
+
   const factory ServerAction.unknown() = ServerUnknown;
 
   factory ServerAction.fromJson(Map<String, dynamic> json) =>

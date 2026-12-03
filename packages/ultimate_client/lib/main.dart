@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ultimate_client/components/app_scaffold.dart';
+import 'package:ultimate_client/components/error_listener.dart';
 import 'package:ultimate_client/router/router.dart';
 import 'package:ultimate_client/utils/theme_extensions.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,7 +21,9 @@ class MainApp extends ConsumerWidget {
     return MaterialApp.router(
       routerConfig: router.config(),
       theme: buildTheme(brightness),
-      builder: (context, child) => AppScaffold(child: child),
+      builder: (context, child) => AppScaffold(
+        child: ErrorListener(child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }

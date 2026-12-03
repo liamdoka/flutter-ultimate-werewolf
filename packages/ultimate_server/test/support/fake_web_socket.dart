@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:stream_channel/stream_channel.dart';
 import 'package:ultimate_shared/models/actions/action_model.dart';
 import 'package:ultimate_shared/models/actions/game_action.dart';
+import 'package:ultimate_shared/models/actions/server_action.dart';
 import 'package:ultimate_shared/models/game_model.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -25,6 +26,14 @@ class FakeWebSocketChannel
 
   /// Sends [action] to the server as if the client had sent it.
   void receive(ActionModel action) => _incoming.add(action.toJson());
+
+  /// Error messages the server sent to this socket.
+  List<String> get errors => sent
+      .where((action) => action.type == ActionType.server)
+      .map((action) => ServerAction.fromJson(action.payload))
+      .whereType<ServerError>()
+      .map((error) => error.message)
+      .toList();
 
   /// The most recent game projection the server sent to this socket.
   PlayerGameModel? get latestGame {
