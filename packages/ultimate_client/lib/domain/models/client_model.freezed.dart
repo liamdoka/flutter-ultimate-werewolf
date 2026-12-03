@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'client_model.dart';
@@ -9,6 +9,7 @@ part of 'client_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $ClientModelCopyWith<ClientModel> get copyWith => _$ClientModelCopyWithImpl<Clie
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClientModel&&(identical(other.socket, socket) || other.socket == socket)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.roomCode, roomCode) || other.roomCode == roomCode)&&(identical(other.connectionState, connectionState) || other.connectionState == connectionState));
+  final _this = this as ClientModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ClientModel&&(identical(other.socket, _this.socket) || other.socket == _this.socket)&&(identical(other.nickname, _this.nickname) || other.nickname == _this.nickname)&&(identical(other.roomCode, _this.roomCode) || other.roomCode == _this.roomCode)&&(identical(other.connectionState, _this.connectionState) || other.connectionState == _this.connectionState));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,socket,nickname,roomCode,connectionState);
+int get hashCode {
+  final _this = this as ClientModel;
+  return Object.hash(runtimeType,_this.socket,_this.nickname,_this.roomCode,_this.connectionState);
+}
 
 @override
 String toString() {
-  return 'ClientModel(socket: $socket, nickname: $nickname, roomCode: $roomCode, connectionState: $connectionState)';
+  final _this = this as ClientModel;
+  return 'ClientModel(socket: ${_this.socket}, nickname: ${_this.nickname}, roomCode: ${_this.roomCode}, connectionState: ${_this.connectionState})';
 }
 
 
@@ -63,7 +69,7 @@ class _$ClientModelCopyWithImpl<$Res>
 /// Create a copy of ClientModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? socket = null,Object? nickname = freezed,Object? roomCode = freezed,Object? connectionState = null,}) {
-  return _then(_self.copyWith(
+  return _then(ClientModel(
 socket: null == socket ? _self.socket : socket // ignore: cast_nullable_to_non_nullable
 as WebSocketChannel,nickname: freezed == nickname ? _self.nickname : nickname // ignore: cast_nullable_to_non_nullable
 as String?,roomCode: freezed == roomCode ? _self.roomCode : roomCode // ignore: cast_nullable_to_non_nullable
@@ -221,16 +227,18 @@ _$ClientModelCopyWith<_ClientModel> get copyWith => __$ClientModelCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClientModel&&(identical(other.socket, socket) || other.socket == socket)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.roomCode, roomCode) || other.roomCode == roomCode)&&(identical(other.connectionState, connectionState) || other.connectionState == connectionState));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ClientModel&&(identical(other.socket, socket) || other.socket == socket)&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.roomCode, roomCode) || other.roomCode == roomCode)&&(identical(other.connectionState, connectionState) || other.connectionState == connectionState));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,socket,nickname,roomCode,connectionState);
+int get hashCode {
+    return Object.hash(runtimeType,socket,nickname,roomCode,connectionState);
+}
 
 @override
 String toString() {
-  return 'ClientModel(socket: $socket, nickname: $nickname, roomCode: $roomCode, connectionState: $connectionState)';
+    return 'ClientModel(socket: $socket, nickname: $nickname, roomCode: $roomCode, connectionState: $connectionState)';
 }
 
 

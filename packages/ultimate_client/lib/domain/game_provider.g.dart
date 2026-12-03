@@ -10,16 +10,16 @@ part of 'game_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(Game)
-const gameProvider = GameProvider._();
+final gameProvider = GameProvider._();
 
 final class GameProvider extends $NotifierProvider<Game, PlayerGameModel> {
-  const GameProvider._()
+  GameProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'gameProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -40,14 +40,13 @@ final class GameProvider extends $NotifierProvider<Game, PlayerGameModel> {
   }
 }
 
-String _$gameHash() => r'2c29bacf2cf3309a25ba3eb88bf955af1a9e81f9';
+String _$gameHash() => r'c6acbc4b62881204b15d58270c6b9f211be15aea';
 
 abstract class _$Game extends $Notifier<PlayerGameModel> {
   PlayerGameModel build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PlayerGameModel, PlayerGameModel>;
     final element =
         ref.element
@@ -57,6 +56,6 @@ abstract class _$Game extends $Notifier<PlayerGameModel> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

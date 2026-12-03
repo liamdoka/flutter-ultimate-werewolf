@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'game_action.dart';
@@ -9,6 +9,7 @@ part of 'game_action.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 GameAction _$GameActionFromJson(
@@ -102,7 +103,7 @@ mixin _$GameAction {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameAction);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameAction);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -111,7 +112,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'GameAction()';
+    return 'GameAction()';
 }
 
 
@@ -341,7 +342,7 @@ return none();case _:
 @JsonSerializable()
 
 class GameSetCard implements GameAction {
-  const GameSetCard(this.card, {final  String? $type}): $type = $type ?? 'setCard';
+  const GameSetCard(this.card, { String? $type}): $type = $type ?? 'setCard';
   factory GameSetCard.fromJson(Map<String, dynamic> json) => _$GameSetCardFromJson(json);
 
  final  GameCard card;
@@ -363,16 +364,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSetCard&&(identical(other.card, card) || other.card == card));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSetCard&&(identical(other.card, card) || other.card == card));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,card);
+int get hashCode {
+    return Object.hash(runtimeType,card);
+}
 
 @override
 String toString() {
-  return 'GameAction.setCard(card: $card)';
+    return 'GameAction.setCard(card: $card)';
 }
 
 
@@ -414,7 +417,7 @@ as GameCard,
 @JsonSerializable()
 
 class GameCheckCard implements GameAction {
-  const GameCheckCard(this.card, {final  String? $type}): $type = $type ?? 'checkCard';
+  const GameCheckCard(this.card, { String? $type}): $type = $type ?? 'checkCard';
   factory GameCheckCard.fromJson(Map<String, dynamic> json) => _$GameCheckCardFromJson(json);
 
  final  GameCard card;
@@ -436,16 +439,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameCheckCard&&(identical(other.card, card) || other.card == card));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameCheckCard&&(identical(other.card, card) || other.card == card));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,card);
+int get hashCode {
+    return Object.hash(runtimeType,card);
+}
 
 @override
 String toString() {
-  return 'GameAction.checkCard(card: $card)';
+    return 'GameAction.checkCard(card: $card)';
 }
 
 
@@ -487,7 +492,7 @@ as GameCard,
 @JsonSerializable()
 
 class GameEndTurn implements GameAction {
-  const GameEndTurn({final  String? $type}): $type = $type ?? 'endTurn';
+  const GameEndTurn({ String? $type}): $type = $type ?? 'endTurn';
   factory GameEndTurn.fromJson(Map<String, dynamic> json) => _$GameEndTurnFromJson(json);
 
 
@@ -504,7 +509,7 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameEndTurn);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameEndTurn);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -513,7 +518,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'GameAction.endTurn()';
+    return 'GameAction.endTurn()';
 }
 
 
@@ -526,7 +531,7 @@ String toString() {
 @JsonSerializable()
 
 class GameCheckRiver implements GameAction {
-  const GameCheckRiver(final  Set<int> indices, {final  String? $type}): _indices = indices,$type = $type ?? 'checkRiver';
+  const GameCheckRiver( Set<int> indices, { String? $type}): _indices = indices,$type = $type ?? 'checkRiver';
   factory GameCheckRiver.fromJson(Map<String, dynamic> json) => _$GameCheckRiverFromJson(json);
 
  final  Set<int> _indices;
@@ -554,16 +559,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameCheckRiver&&const DeepCollectionEquality().equals(other._indices, _indices));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameCheckRiver&&const DeepCollectionEquality().equals(other.indices, _indices));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_indices));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_indices));
+}
 
 @override
 String toString() {
-  return 'GameAction.checkRiver(indices: $indices)';
+    return 'GameAction.checkRiver(indices: $indices)';
 }
 
 
@@ -605,7 +612,7 @@ as Set<int>,
 @JsonSerializable()
 
 class GameSwapWithPlayer implements GameAction {
-  const GameSwapWithPlayer(this.target, {final  String? $type}): $type = $type ?? 'swapWithPlayer';
+  const GameSwapWithPlayer(this.target, { String? $type}): $type = $type ?? 'swapWithPlayer';
   factory GameSwapWithPlayer.fromJson(Map<String, dynamic> json) => _$GameSwapWithPlayerFromJson(json);
 
  final  String target;
@@ -627,16 +634,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSwapWithPlayer&&(identical(other.target, target) || other.target == target));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSwapWithPlayer&&(identical(other.target, target) || other.target == target));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,target);
+int get hashCode {
+    return Object.hash(runtimeType,target);
+}
 
 @override
 String toString() {
-  return 'GameAction.swapWithPlayer(target: $target)';
+    return 'GameAction.swapWithPlayer(target: $target)';
 }
 
 
@@ -678,7 +687,7 @@ as String,
 @JsonSerializable()
 
 class GameSwapWithRiver implements GameAction {
-  const GameSwapWithRiver(this.index, {final  String? $type}): $type = $type ?? 'swapWithRiver';
+  const GameSwapWithRiver(this.index, { String? $type}): $type = $type ?? 'swapWithRiver';
   factory GameSwapWithRiver.fromJson(Map<String, dynamic> json) => _$GameSwapWithRiverFromJson(json);
 
  final  int index;
@@ -700,16 +709,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSwapWithRiver&&(identical(other.index, index) || other.index == index));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSwapWithRiver&&(identical(other.index, index) || other.index == index));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,index);
+int get hashCode {
+    return Object.hash(runtimeType,index);
+}
 
 @override
 String toString() {
-  return 'GameAction.swapWithRiver(index: $index)';
+    return 'GameAction.swapWithRiver(index: $index)';
 }
 
 
@@ -751,7 +762,7 @@ as int,
 @JsonSerializable()
 
 class GameSwapOtherPlayers implements GameAction {
-  const GameSwapOtherPlayers(final  Set<String> players, {final  String? $type}): _players = players,$type = $type ?? 'swapOtherPlayers';
+  const GameSwapOtherPlayers( Set<String> players, { String? $type}): _players = players,$type = $type ?? 'swapOtherPlayers';
   factory GameSwapOtherPlayers.fromJson(Map<String, dynamic> json) => _$GameSwapOtherPlayersFromJson(json);
 
  final  Set<String> _players;
@@ -779,16 +790,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSwapOtherPlayers&&const DeepCollectionEquality().equals(other._players, _players));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSwapOtherPlayers&&const DeepCollectionEquality().equals(other.players, _players));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_players));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_players));
+}
 
 @override
 String toString() {
-  return 'GameAction.swapOtherPlayers(players: $players)';
+    return 'GameAction.swapOtherPlayers(players: $players)';
 }
 
 
@@ -830,7 +843,7 @@ as Set<String>,
 @JsonSerializable()
 
 class GameAssumeForm implements GameAction {
-  const GameAssumeForm(this.target, {final  String? $type}): $type = $type ?? 'assumeForm';
+  const GameAssumeForm(this.target, { String? $type}): $type = $type ?? 'assumeForm';
   factory GameAssumeForm.fromJson(Map<String, dynamic> json) => _$GameAssumeFormFromJson(json);
 
  final  String target;
@@ -852,16 +865,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameAssumeForm&&(identical(other.target, target) || other.target == target));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameAssumeForm&&(identical(other.target, target) || other.target == target));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,target);
+int get hashCode {
+    return Object.hash(runtimeType,target);
+}
 
 @override
 String toString() {
-  return 'GameAction.assumeForm(target: $target)';
+    return 'GameAction.assumeForm(target: $target)';
 }
 
 
@@ -903,7 +918,7 @@ as String,
 @JsonSerializable()
 
 class GameStartGame implements GameAction {
-  const GameStartGame({final  String? $type}): $type = $type ?? 'startGame';
+  const GameStartGame({ String? $type}): $type = $type ?? 'startGame';
   factory GameStartGame.fromJson(Map<String, dynamic> json) => _$GameStartGameFromJson(json);
 
 
@@ -920,7 +935,7 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameStartGame);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameStartGame);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -929,7 +944,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'GameAction.startGame()';
+    return 'GameAction.startGame()';
 }
 
 
@@ -942,7 +957,7 @@ String toString() {
 @JsonSerializable()
 
 class GameUpdateGame implements GameAction {
-  const GameUpdateGame(this.game, {final  String? $type}): $type = $type ?? 'updateGame';
+  const GameUpdateGame(this.game, { String? $type}): $type = $type ?? 'updateGame';
   factory GameUpdateGame.fromJson(Map<String, dynamic> json) => _$GameUpdateGameFromJson(json);
 
  final  PlayerGameModel game;
@@ -964,16 +979,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameUpdateGame&&(identical(other.game, game) || other.game == game));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameUpdateGame&&(identical(other.game, game) || other.game == game));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,game);
+int get hashCode {
+    return Object.hash(runtimeType,game);
+}
 
 @override
 String toString() {
-  return 'GameAction.updateGame(game: $game)';
+    return 'GameAction.updateGame(game: $game)';
 }
 
 
@@ -1024,7 +1041,7 @@ $PlayerGameModelCopyWith<$Res> get game {
 @JsonSerializable()
 
 class GameUpdateState implements GameAction {
-  const GameUpdateState(this.state, {final  String? $type}): $type = $type ?? 'updateGameState';
+  const GameUpdateState(this.state, { String? $type}): $type = $type ?? 'updateGameState';
   factory GameUpdateState.fromJson(Map<String, dynamic> json) => _$GameUpdateStateFromJson(json);
 
  final  GameState state;
@@ -1046,16 +1063,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameUpdateState&&(identical(other.state, state) || other.state == state));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameUpdateState&&(identical(other.state, state) || other.state == state));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,state);
+int get hashCode {
+    return Object.hash(runtimeType,state);
+}
 
 @override
 String toString() {
-  return 'GameAction.updateGameState(state: $state)';
+    return 'GameAction.updateGameState(state: $state)';
 }
 
 
@@ -1097,7 +1116,7 @@ as GameState,
 @JsonSerializable()
 
 class GameWakeUp implements GameAction {
-  const GameWakeUp(final  Set<String> playerIds, {final  String? $type}): _playerIds = playerIds,$type = $type ?? 'wakeUp';
+  const GameWakeUp( Set<String> playerIds, { String? $type}): _playerIds = playerIds,$type = $type ?? 'wakeUp';
   factory GameWakeUp.fromJson(Map<String, dynamic> json) => _$GameWakeUpFromJson(json);
 
  final  Set<String> _playerIds;
@@ -1125,16 +1144,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameWakeUp&&const DeepCollectionEquality().equals(other._playerIds, _playerIds));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameWakeUp&&const DeepCollectionEquality().equals(other.playerIds, _playerIds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_playerIds));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_playerIds));
+}
 
 @override
 String toString() {
-  return 'GameAction.wakeUp(playerIds: $playerIds)';
+    return 'GameAction.wakeUp(playerIds: $playerIds)';
 }
 
 
@@ -1176,7 +1197,7 @@ as Set<String>,
 @JsonSerializable()
 
 class GameSleep implements GameAction {
-  const GameSleep({final  String? $type}): $type = $type ?? 'sleep';
+  const GameSleep({ String? $type}): $type = $type ?? 'sleep';
   factory GameSleep.fromJson(Map<String, dynamic> json) => _$GameSleepFromJson(json);
 
 
@@ -1193,7 +1214,7 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSleep);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSleep);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1202,7 +1223,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'GameAction.sleep()';
+    return 'GameAction.sleep()';
 }
 
 
@@ -1215,7 +1236,7 @@ String toString() {
 @JsonSerializable()
 
 class GameVote implements GameAction {
-  const GameVote(this.target, {final  String? $type}): $type = $type ?? 'vote';
+  const GameVote(this.target, { String? $type}): $type = $type ?? 'vote';
   factory GameVote.fromJson(Map<String, dynamic> json) => _$GameVoteFromJson(json);
 
  final  String target;
@@ -1237,16 +1258,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameVote&&(identical(other.target, target) || other.target == target));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameVote&&(identical(other.target, target) || other.target == target));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,target);
+int get hashCode {
+    return Object.hash(runtimeType,target);
+}
 
 @override
 String toString() {
-  return 'GameAction.vote(target: $target)';
+    return 'GameAction.vote(target: $target)';
 }
 
 
@@ -1288,7 +1311,7 @@ as String,
 @JsonSerializable()
 
 class GameInitialize implements GameAction {
-  const GameInitialize({final  String? $type}): $type = $type ?? 'initialize';
+  const GameInitialize({ String? $type}): $type = $type ?? 'initialize';
   factory GameInitialize.fromJson(Map<String, dynamic> json) => _$GameInitializeFromJson(json);
 
 
@@ -1305,7 +1328,7 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameInitialize);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameInitialize);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1314,7 +1337,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'GameAction.initialize()';
+    return 'GameAction.initialize()';
 }
 
 
@@ -1327,7 +1350,7 @@ String toString() {
 @JsonSerializable()
 
 class GameNone implements GameAction {
-  const GameNone({final  String? $type}): $type = $type ?? 'none';
+  const GameNone({ String? $type}): $type = $type ?? 'none';
   factory GameNone.fromJson(Map<String, dynamic> json) => _$GameNoneFromJson(json);
 
 
@@ -1344,7 +1367,7 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameNone);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GameNone);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1353,7 +1376,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'GameAction.none()';
+    return 'GameAction.none()';
 }
 
 

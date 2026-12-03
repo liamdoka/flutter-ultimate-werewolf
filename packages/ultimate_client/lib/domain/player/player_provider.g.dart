@@ -10,10 +10,10 @@ part of 'player_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(Player)
-const playerProvider = PlayerProvider._();
+final playerProvider = PlayerProvider._();
 
 final class PlayerProvider extends $NotifierProvider<Player, PlayerModel> {
-  const PlayerProvider._()
+  PlayerProvider._()
     : super(
         from: null,
         argument: null,
@@ -46,8 +46,7 @@ abstract class _$Player extends $Notifier<PlayerModel> {
   PlayerModel build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PlayerModel, PlayerModel>;
     final element =
         ref.element
@@ -57,6 +56,6 @@ abstract class _$Player extends $Notifier<PlayerModel> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

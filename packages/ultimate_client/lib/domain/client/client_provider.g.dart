@@ -10,10 +10,10 @@ part of 'client_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(Client)
-const clientProvider = ClientProvider._();
+final clientProvider = ClientProvider._();
 
 final class ClientProvider extends $NotifierProvider<Client, ClientModel> {
-  const ClientProvider._()
+  ClientProvider._()
     : super(
         from: null,
         argument: null,
@@ -40,14 +40,13 @@ final class ClientProvider extends $NotifierProvider<Client, ClientModel> {
   }
 }
 
-String _$clientHash() => r'2cf33bdce74afb4f52de035a2da7d42011d1f2ae';
+String _$clientHash() => r'69fe5dc78bcb7dbc9ae8741a0972e1d6e3c3d18d';
 
 abstract class _$Client extends $Notifier<ClientModel> {
   ClientModel build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ClientModel, ClientModel>;
     final element =
         ref.element
@@ -57,6 +56,6 @@ abstract class _$Client extends $Notifier<ClientModel> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

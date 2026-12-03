@@ -10,12 +10,12 @@ part of 'lobby_service.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(lobbyService)
-const lobbyServiceProvider = LobbyServiceProvider._();
+final lobbyServiceProvider = LobbyServiceProvider._();
 
 final class LobbyServiceProvider
     extends $FunctionalProvider<ILobbyService, ILobbyService, ILobbyService>
     with $Provider<ILobbyService> {
-  const LobbyServiceProvider._()
+  LobbyServiceProvider._()
     : super(
         from: null,
         argument: null,

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'lobby_model.dart';
@@ -9,6 +9,7 @@ part of 'lobby_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $LobbyModelCopyWith<LobbyModel> get copyWith => _$LobbyModelCopyWithImpl<LobbyMo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyModel&&(identical(other.id, id) || other.id == id)&&(identical(other.admin, admin) || other.admin == admin)&&const DeepCollectionEquality().equals(other.deck, deck)&&(identical(other.state, state) || other.state == state)&&(identical(other.discussionTime, discussionTime) || other.discussionTime == discussionTime)&&const DeepCollectionEquality().equals(other.players, players));
+  final _this = this as LobbyModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LobbyModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.admin, _this.admin) || other.admin == _this.admin)&&const DeepCollectionEquality().equals(other.deck, _this.deck)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.discussionTime, _this.discussionTime) || other.discussionTime == _this.discussionTime)&&const DeepCollectionEquality().equals(other.players, _this.players));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,admin,const DeepCollectionEquality().hash(deck),state,discussionTime,const DeepCollectionEquality().hash(players));
+int get hashCode {
+  final _this = this as LobbyModel;
+  return Object.hash(runtimeType,_this.id,_this.admin,const DeepCollectionEquality().hash(_this.deck),_this.state,_this.discussionTime,const DeepCollectionEquality().hash(_this.players));
+}
 
 @override
 String toString() {
-  return 'LobbyModel(id: $id, admin: $admin, deck: $deck, state: $state, discussionTime: $discussionTime, players: $players)';
+  final _this = this as LobbyModel;
+  return 'LobbyModel(id: ${_this.id}, admin: ${_this.admin}, deck: ${_this.deck}, state: ${_this.state}, discussionTime: ${_this.discussionTime}, players: ${_this.players})';
 }
 
 
@@ -66,7 +72,7 @@ class _$LobbyModelCopyWithImpl<$Res>
 /// Create a copy of LobbyModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? admin = freezed,Object? deck = null,Object? state = null,Object? discussionTime = null,Object? players = null,}) {
-  return _then(_self.copyWith(
+  return _then(LobbyModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,admin: freezed == admin ? _self.admin : admin // ignore: cast_nullable_to_non_nullable
 as String?,deck: null == deck ? _self.deck : deck // ignore: cast_nullable_to_non_nullable
@@ -208,7 +214,7 @@ return $default(_that.id,_that.admin,_that.deck,_that.state,_that.discussionTime
 @JsonSerializable()
 
 class _LobbyModel implements LobbyModel {
-  const _LobbyModel({required this.id, this.admin, final  List<GameCard> deck = const [GameCard.bluSpy, GameCard.soldier, GameCard.soldier, GameCard.soldier, GameCard.soldier], this.state = LobbyState.waiting, this.discussionTime = 90, final  List<PlayerModel> players = const []}): _deck = deck,_players = players;
+  const _LobbyModel({required this.id, this.admin,  List<GameCard> deck = const [GameCard.bluSpy, GameCard.soldier, GameCard.soldier, GameCard.soldier, GameCard.soldier], this.state = LobbyState.waiting, this.discussionTime = 90,  List<PlayerModel> players = const []}): _deck = deck,_players = players;
   factory _LobbyModel.fromJson(Map<String, dynamic> json) => _$LobbyModelFromJson(json);
 
 @override final  String id;
@@ -243,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyModel&&(identical(other.id, id) || other.id == id)&&(identical(other.admin, admin) || other.admin == admin)&&const DeepCollectionEquality().equals(other._deck, _deck)&&(identical(other.state, state) || other.state == state)&&(identical(other.discussionTime, discussionTime) || other.discussionTime == discussionTime)&&const DeepCollectionEquality().equals(other._players, _players));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LobbyModel&&(identical(other.id, id) || other.id == id)&&(identical(other.admin, admin) || other.admin == admin)&&const DeepCollectionEquality().equals(other.deck, _deck)&&(identical(other.state, state) || other.state == state)&&(identical(other.discussionTime, discussionTime) || other.discussionTime == discussionTime)&&const DeepCollectionEquality().equals(other.players, _players));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,admin,const DeepCollectionEquality().hash(_deck),state,discussionTime,const DeepCollectionEquality().hash(_players));
+int get hashCode {
+    return Object.hash(runtimeType,id,admin,const DeepCollectionEquality().hash(_deck),state,discussionTime,const DeepCollectionEquality().hash(_players));
+}
 
 @override
 String toString() {
-  return 'LobbyModel(id: $id, admin: $admin, deck: $deck, state: $state, discussionTime: $discussionTime, players: $players)';
+    return 'LobbyModel(id: $id, admin: $admin, deck: $deck, state: $state, discussionTime: $discussionTime, players: $players)';
 }
 
 

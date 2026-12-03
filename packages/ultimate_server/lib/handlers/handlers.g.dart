@@ -10,12 +10,12 @@ part of 'handlers.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(serverHandler)
-const serverHandlerProvider = ServerHandlerProvider._();
+final serverHandlerProvider = ServerHandlerProvider._();
 
 final class ServerHandlerProvider
     extends $FunctionalProvider<ServerHandler, ServerHandler, ServerHandler>
     with $Provider<ServerHandler> {
-  const ServerHandlerProvider._()
+  ServerHandlerProvider._()
     : super(
         from: null,
         argument: null,
