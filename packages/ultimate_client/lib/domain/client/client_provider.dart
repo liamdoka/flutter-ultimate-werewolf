@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:auto_route/auto_route.dart';
 import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:ultimate_client/domain/game_provider.dart';
@@ -11,9 +14,18 @@ import 'package:ultimate_shared/models/actions/game_action.dart';
 import 'package:ultimate_shared/models/actions/server_action.dart';
 import 'package:ultimate_shared/models/lobby_model.dart';
 import 'package:ultimate_shared/utils/socket.dart';
+import 'package:uuid/uuid.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 part 'client_provider.g.dart';
+
+/// This device's player id.
+///
+/// Stable for the app session so a dropped connection can be resumed. It is
+/// not persisted yet: reloading the app starts a new identity. Persisting it
+/// (shared_preferences) is the follow-up once reconnect is proven in play.
+@Riverpod(keepAlive: true)
+String playerIdentity(Ref ref) => const Uuid().v4();
 
 @Riverpod(keepAlive: true)
 class Client extends _$Client {
@@ -24,11 +36,26 @@ class Client extends _$Client {
   static final _log = Logger('Client');
 
   int _retryCount = 0;
+  late final String _playerId;
+  StreamSubscription<ActionModel>? _subscription;
 
   @override
   ClientModel build() {
+    _playerId = ref.watch(playerIdentityProvider);
+
+    return ClientModel(
+      socket: _connect(),
+      connectionState: ConnectionState.connected,
+    );
+  }
+
+  /// Opens a socket and declares this device's player id on it, so the server
+  /// can reattach an interrupted session instead of starting a new player.
+  WebSocketChannel _connect() {
     final socket = WebSocketChannel.connect(Uri.parse(_defaultUrl));
-    final subscription = socket.stream
+
+    unawaited(_subscription?.cancel());
+    _subscription = socket.stream
         .map<ActionModel>(ActionModel.fromDynamic)
         .listen(
           _handleAction,
@@ -36,13 +63,13 @@ class Client extends _$Client {
           onDone: _handleDisconnect,
         );
 
-    ref.onDispose(subscription.cancel);
-    ref.onDispose(socket.sink.close);
+    ref.onDispose(() {
+      unawaited(_subscription?.cancel());
+      unawaited(socket.sink.close());
+    });
 
-    return ClientModel(
-      socket: socket,
-      connectionState: ConnectionState.connected,
-    );
+    socket.send(.server(.identify(_playerId)));
+    return socket;
   }
 
   void _handleError(Object error) {
@@ -69,7 +96,14 @@ class Client extends _$Client {
 
     final delay = _retryDelay * _retryCount;
     await Future<void>.delayed(delay);
-    ref.invalidateSelf();
+
+    // Reconnect in place rather than rebuilding the provider: the session
+    // (nickname, room code, lobby and game state) lives in this state and in
+    // the other keepAlive providers, and must survive the drop.
+    state = state.copyWith(
+      socket: _connect(),
+      connectionState: ConnectionState.connected,
+    );
   }
 
   void send(ClientAction action) => _handleClientAction(action);
@@ -87,6 +121,7 @@ class Client extends _$Client {
   }
 
   void _handleAction(ActionModel action) {
+    _retryCount = 0;
     switch (action.type) {
       case ActionType.server:
         final serverAction = ServerAction.fromJson(action.payload);
@@ -100,6 +135,14 @@ class Client extends _$Client {
     }
   }
 
+  /// Navigates unless that page is already showing, so a state update that
+  /// arrives after a reconnect does not stack a second copy of the screen.
+  void _goTo(PageRouteInfo<dynamic> route) {
+    final router = ref.read(appRouterProvider);
+    if (router.current.name == route.routeName) return;
+    router.navigate(route);
+  }
+
   void _handleServerAction(ServerAction action) {
     _log.fine('Received: $action');
 
@@ -107,12 +150,12 @@ class Client extends _$Client {
       case ServerUpdateLobby(:final lobby):
         ref.read(lobbyProvider.notifier).setLobby(lobby);
         if (lobby.state == LobbyState.running) {
-          ref.read(appRouterProvider).navigate(const GameRoute());
+          _goTo(const GameRoute());
         }
 
       case ServerJoinLobby(:final nickname, :final roomCode):
         state = state.copyWith(nickname: nickname, roomCode: roomCode);
-        ref.read(appRouterProvider).navigate(const LobbyRoute());
+        _goTo(const LobbyRoute());
 
       case ServerLeaveLobby():
         ref.read(appRouterProvider).replaceAll([const LoginRoute()]);
@@ -121,6 +164,7 @@ class Client extends _$Client {
       case ServerError(:final message):
         state = state.copyWith(error: message);
 
+      case ServerIdentify():
       case ServerCreateLobby():
       case ServerSyncLobby():
       case ServerUnknown():

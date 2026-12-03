@@ -59,6 +59,12 @@ class ServerHandler {
   /// Players that have seen their dealt card, keyed by game id.
   final Map<String, Set<String>> _dealingCompletions = {};
 
+  /// The stable player id each connected socket identified as.
+  final Map<String, String> _socketPlayerIds = {};
+
+  /// Pending permanent removal of a disconnected player, keyed by player id.
+  final Map<String, Timer> _playerRemovalTimers = {};
+
   ServerHandler({
     required this.gameService,
     required this.lobbyService,
@@ -100,6 +106,11 @@ class ServerHandler {
 
   void _cancelPhaseTimer(String gameId) {
     _phaseTimers.remove(gameId)?.cancel();
+  }
+
+  /// The player attached to [socket]'s current connection, if any.
+  Future<PlayerModel?> _playerFor(WebSocketChannel socket) {
+    return playerService.getPlayerBySocketId(socket.id);
   }
 
   /// Tells the player that what they asked for could not be done.

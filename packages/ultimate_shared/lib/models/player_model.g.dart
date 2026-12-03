@@ -11,6 +11,7 @@ _PlayerModel _$PlayerModelFromJson(Map<String, dynamic> json) => _PlayerModel(
   nickname: json['nickname'] as String,
   roomCode: json['roomCode'] as String,
   isReady: json['isReady'] as bool? ?? false,
+  socketId: json['socketId'] as String?,
 );
 
 Map<String, dynamic> _$PlayerModelToJson(_PlayerModel instance) =>
@@ -19,4 +20,5 @@ Map<String, dynamic> _$PlayerModelToJson(_PlayerModel instance) =>
       'nickname': instance.nickname,
       'roomCode': instance.roomCode,
       'isReady': instance.isReady,
+      'socketId': instance.socketId,
     };

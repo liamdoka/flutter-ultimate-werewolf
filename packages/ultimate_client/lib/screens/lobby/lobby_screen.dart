@@ -117,7 +117,12 @@ class PlayerTile extends StatelessWidget {
             : null,
       ),
       onPressed: null,
-      child: Text(player.nickname, style: context.fonts.bodyLarge),
+      child: Text(
+        player.isOnline ? player.nickname : '${player.nickname} (away)',
+        style: context.fonts.bodyLarge?.copyWith(
+          color: player.isOnline ? null : context.colors.onSurfaceVariant,
+        ),
+      ),
     );
   }
 }

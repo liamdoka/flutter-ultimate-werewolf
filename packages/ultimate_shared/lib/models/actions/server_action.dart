@@ -22,6 +22,10 @@ sealed class ServerAction with _$ServerAction {
 
   const factory ServerAction.syncLobby() = ServerSyncLobby;
 
+  /// Binds this connection to a stable player id. Sent first thing after
+  /// connecting, and again after a reconnect.
+  const factory ServerAction.identify(String playerId) = ServerIdentify;
+
   /// Something the player did could not be done. The client shows this to the
   /// player; it is never a raw internal error.
   const factory ServerAction.error(String message) = ServerError;
