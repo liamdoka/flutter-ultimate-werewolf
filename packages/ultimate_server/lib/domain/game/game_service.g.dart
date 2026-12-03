@@ -10,12 +10,12 @@ part of 'game_service.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(gameService)
-const gameServiceProvider = GameServiceProvider._();
+final gameServiceProvider = GameServiceProvider._();
 
 final class GameServiceProvider
     extends $FunctionalProvider<IGameService, IGameService, IGameService>
     with $Provider<IGameService> {
-  const GameServiceProvider._()
+  GameServiceProvider._()
     : super(
         from: null,
         argument: null,

@@ -10,12 +10,12 @@ part of 'player_service.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(playerService)
-const playerServiceProvider = PlayerServiceProvider._();
+final playerServiceProvider = PlayerServiceProvider._();
 
 final class PlayerServiceProvider
     extends $FunctionalProvider<IPlayerService, IPlayerService, IPlayerService>
     with $Provider<IPlayerService> {
-  const PlayerServiceProvider._()
+  PlayerServiceProvider._()
     : super(
         from: null,
         argument: null,
