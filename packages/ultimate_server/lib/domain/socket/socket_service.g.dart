@@ -10,12 +10,12 @@ part of 'socket_service.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(socketService)
-const socketServiceProvider = SocketServiceProvider._();
+final socketServiceProvider = SocketServiceProvider._();
 
 final class SocketServiceProvider
     extends $FunctionalProvider<ISocketService, ISocketService, ISocketService>
     with $Provider<ISocketService> {
-  const SocketServiceProvider._()
+  SocketServiceProvider._()
     : super(
         from: null,
         argument: null,

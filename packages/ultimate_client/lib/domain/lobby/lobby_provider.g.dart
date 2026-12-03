@@ -10,16 +10,16 @@ part of 'lobby_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(Lobby)
-const lobbyProvider = LobbyProvider._();
+final lobbyProvider = LobbyProvider._();
 
 final class LobbyProvider extends $NotifierProvider<Lobby, LobbyModel> {
-  const LobbyProvider._()
+  LobbyProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'lobbyProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -40,14 +40,13 @@ final class LobbyProvider extends $NotifierProvider<Lobby, LobbyModel> {
   }
 }
 
-String _$lobbyHash() => r'b686e3906d83b957e2308d4cc90f993ac6b268ff';
+String _$lobbyHash() => r'e05faa00cc9990e07b91f6a2b90fb287401b2eb2';
 
 abstract class _$Lobby extends $Notifier<LobbyModel> {
   LobbyModel build();
   @$mustCallSuper
   @override
-  void runBuild() {
-    final created = build();
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<LobbyModel, LobbyModel>;
     final element =
         ref.element
@@ -57,6 +56,6 @@ abstract class _$Lobby extends $Notifier<LobbyModel> {
               Object?,
               Object?
             >;
-    element.handleValue(ref, created);
+    return element.handleCreate(ref, build);
   }
 }

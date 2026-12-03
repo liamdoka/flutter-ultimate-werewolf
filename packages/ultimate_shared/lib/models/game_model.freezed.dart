@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'game_model.dart';
@@ -9,6 +9,7 @@ part of 'game_model.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $GameModelCopyWith<GameModel> get copyWith => _$GameModelCopyWithImpl<GameModel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameModel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.startCards, startCards)&&const DeepCollectionEquality().equals(other.endCards, endCards)&&const DeepCollectionEquality().equals(other.riverCards, riverCards)&&const DeepCollectionEquality().equals(other.turns, turns)&&const DeepCollectionEquality().equals(other.votes, votes)&&(identical(other.state, state) || other.state == state)&&(identical(other.currentTurnIndex, currentTurnIndex) || other.currentTurnIndex == currentTurnIndex));
+  final _this = this as GameModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameModel&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.startCards, _this.startCards)&&const DeepCollectionEquality().equals(other.endCards, _this.endCards)&&const DeepCollectionEquality().equals(other.riverCards, _this.riverCards)&&const DeepCollectionEquality().equals(other.turns, _this.turns)&&const DeepCollectionEquality().equals(other.votes, _this.votes)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.currentTurnIndex, _this.currentTurnIndex) || other.currentTurnIndex == _this.currentTurnIndex));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(startCards),const DeepCollectionEquality().hash(endCards),const DeepCollectionEquality().hash(riverCards),const DeepCollectionEquality().hash(turns),const DeepCollectionEquality().hash(votes),state,currentTurnIndex);
+int get hashCode {
+  final _this = this as GameModel;
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.startCards),const DeepCollectionEquality().hash(_this.endCards),const DeepCollectionEquality().hash(_this.riverCards),const DeepCollectionEquality().hash(_this.turns),const DeepCollectionEquality().hash(_this.votes),_this.state,_this.currentTurnIndex);
+}
 
 @override
 String toString() {
-  return 'GameModel(id: $id, startCards: $startCards, endCards: $endCards, riverCards: $riverCards, turns: $turns, votes: $votes, state: $state, currentTurnIndex: $currentTurnIndex)';
+  final _this = this as GameModel;
+  return 'GameModel(id: ${_this.id}, startCards: ${_this.startCards}, endCards: ${_this.endCards}, riverCards: ${_this.riverCards}, turns: ${_this.turns}, votes: ${_this.votes}, state: ${_this.state}, currentTurnIndex: ${_this.currentTurnIndex})';
 }
 
 
@@ -66,7 +72,7 @@ class _$GameModelCopyWithImpl<$Res>
 /// Create a copy of GameModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? startCards = null,Object? endCards = null,Object? riverCards = null,Object? turns = null,Object? votes = null,Object? state = null,Object? currentTurnIndex = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,startCards: null == startCards ? _self.startCards : startCards // ignore: cast_nullable_to_non_nullable
 as Map<String, GameCard>,endCards: null == endCards ? _self.endCards : endCards // ignore: cast_nullable_to_non_nullable
@@ -210,7 +216,7 @@ return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.
 @JsonSerializable()
 
 class _GameModel implements GameModel {
-  const _GameModel({required this.id, final  Map<String, GameCard> startCards = const {}, final  Map<String, GameCard> endCards = const {}, final  List<GameCard> riverCards = const [], final  List<Set<String>> turns = const [], final  Map<String, String> votes = const {}, this.state = GameState.dealing, this.currentTurnIndex = 0}): _startCards = startCards,_endCards = endCards,_riverCards = riverCards,_turns = turns,_votes = votes;
+  const _GameModel({required this.id,  Map<String, GameCard> startCards = const {},  Map<String, GameCard> endCards = const {},  List<GameCard> riverCards = const [],  List<Set<String>> turns = const [],  Map<String, String> votes = const {}, this.state = GameState.dealing, this.currentTurnIndex = 0}): _startCards = startCards,_endCards = endCards,_riverCards = riverCards,_turns = turns,_votes = votes;
   factory _GameModel.fromJson(Map<String, dynamic> json) => _$GameModelFromJson(json);
 
 @override final  String id;
@@ -265,16 +271,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameModel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other._startCards, _startCards)&&const DeepCollectionEquality().equals(other._endCards, _endCards)&&const DeepCollectionEquality().equals(other._riverCards, _riverCards)&&const DeepCollectionEquality().equals(other._turns, _turns)&&const DeepCollectionEquality().equals(other._votes, _votes)&&(identical(other.state, state) || other.state == state)&&(identical(other.currentTurnIndex, currentTurnIndex) || other.currentTurnIndex == currentTurnIndex));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameModel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.startCards, _startCards)&&const DeepCollectionEquality().equals(other.endCards, _endCards)&&const DeepCollectionEquality().equals(other.riverCards, _riverCards)&&const DeepCollectionEquality().equals(other.turns, _turns)&&const DeepCollectionEquality().equals(other.votes, _votes)&&(identical(other.state, state) || other.state == state)&&(identical(other.currentTurnIndex, currentTurnIndex) || other.currentTurnIndex == currentTurnIndex));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_startCards),const DeepCollectionEquality().hash(_endCards),const DeepCollectionEquality().hash(_riverCards),const DeepCollectionEquality().hash(_turns),const DeepCollectionEquality().hash(_votes),state,currentTurnIndex);
+int get hashCode {
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_startCards),const DeepCollectionEquality().hash(_endCards),const DeepCollectionEquality().hash(_riverCards),const DeepCollectionEquality().hash(_turns),const DeepCollectionEquality().hash(_votes),state,currentTurnIndex);
+}
 
 @override
 String toString() {
-  return 'GameModel(id: $id, startCards: $startCards, endCards: $endCards, riverCards: $riverCards, turns: $turns, votes: $votes, state: $state, currentTurnIndex: $currentTurnIndex)';
+    return 'GameModel(id: $id, startCards: $startCards, endCards: $endCards, riverCards: $riverCards, turns: $turns, votes: $votes, state: $state, currentTurnIndex: $currentTurnIndex)';
 }
 
 
@@ -336,16 +344,21 @@ $PlayerGameModelCopyWith<PlayerGameModel> get copyWith => _$PlayerGameModelCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerGameModel&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.playerId, playerId) || other.playerId == playerId)&&const DeepCollectionEquality().equals(other.playerCards, playerCards)&&const DeepCollectionEquality().equals(other.riverCards, riverCards)&&(identical(other.state, state) || other.state == state)&&(identical(other.isPlayerTurn, isPlayerTurn) || other.isPlayerTurn == isPlayerTurn)&&(identical(other.winner, winner) || other.winner == winner));
+  final _this = this as PlayerGameModel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerGameModel&&(identical(other.gameId, _this.gameId) || other.gameId == _this.gameId)&&(identical(other.playerId, _this.playerId) || other.playerId == _this.playerId)&&const DeepCollectionEquality().equals(other.playerCards, _this.playerCards)&&const DeepCollectionEquality().equals(other.riverCards, _this.riverCards)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.isPlayerTurn, _this.isPlayerTurn) || other.isPlayerTurn == _this.isPlayerTurn)&&(identical(other.winner, _this.winner) || other.winner == _this.winner));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,gameId,playerId,const DeepCollectionEquality().hash(playerCards),const DeepCollectionEquality().hash(riverCards),state,isPlayerTurn,winner);
+int get hashCode {
+  final _this = this as PlayerGameModel;
+  return Object.hash(runtimeType,_this.gameId,_this.playerId,const DeepCollectionEquality().hash(_this.playerCards),const DeepCollectionEquality().hash(_this.riverCards),_this.state,_this.isPlayerTurn,_this.winner);
+}
 
 @override
 String toString() {
-  return 'PlayerGameModel(gameId: $gameId, playerId: $playerId, playerCards: $playerCards, riverCards: $riverCards, state: $state, isPlayerTurn: $isPlayerTurn, winner: $winner)';
+  final _this = this as PlayerGameModel;
+  return 'PlayerGameModel(gameId: ${_this.gameId}, playerId: ${_this.playerId}, playerCards: ${_this.playerCards}, riverCards: ${_this.riverCards}, state: ${_this.state}, isPlayerTurn: ${_this.isPlayerTurn}, winner: ${_this.winner})';
 }
 
 
@@ -374,7 +387,7 @@ class _$PlayerGameModelCopyWithImpl<$Res>
 /// Create a copy of PlayerGameModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? gameId = null,Object? playerId = null,Object? playerCards = null,Object? riverCards = null,Object? state = null,Object? isPlayerTurn = null,Object? winner = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PlayerGameModel(
 gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
 as String,playerId: null == playerId ? _self.playerId : playerId // ignore: cast_nullable_to_non_nullable
 as String,playerCards: null == playerCards ? _self.playerCards : playerCards // ignore: cast_nullable_to_non_nullable
@@ -517,7 +530,7 @@ return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_
 @JsonSerializable()
 
 class _PlayerGameModel implements PlayerGameModel {
-  const _PlayerGameModel({required this.gameId, required this.playerId, final  Map<String, GameCard> playerCards = const {}, final  List<GameCard> riverCards = const [], this.state = GameState.dealing, this.isPlayerTurn = false, this.winner}): _playerCards = playerCards,_riverCards = riverCards;
+  const _PlayerGameModel({required this.gameId, required this.playerId,  Map<String, GameCard> playerCards = const {},  List<GameCard> riverCards = const [], this.state = GameState.dealing, this.isPlayerTurn = false, this.winner}): _playerCards = playerCards,_riverCards = riverCards;
   factory _PlayerGameModel.fromJson(Map<String, dynamic> json) => _$PlayerGameModelFromJson(json);
 
 @override final  String gameId;
@@ -553,16 +566,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerGameModel&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.playerId, playerId) || other.playerId == playerId)&&const DeepCollectionEquality().equals(other._playerCards, _playerCards)&&const DeepCollectionEquality().equals(other._riverCards, _riverCards)&&(identical(other.state, state) || other.state == state)&&(identical(other.isPlayerTurn, isPlayerTurn) || other.isPlayerTurn == isPlayerTurn)&&(identical(other.winner, winner) || other.winner == winner));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerGameModel&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.playerId, playerId) || other.playerId == playerId)&&const DeepCollectionEquality().equals(other.playerCards, _playerCards)&&const DeepCollectionEquality().equals(other.riverCards, _riverCards)&&(identical(other.state, state) || other.state == state)&&(identical(other.isPlayerTurn, isPlayerTurn) || other.isPlayerTurn == isPlayerTurn)&&(identical(other.winner, winner) || other.winner == winner));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,gameId,playerId,const DeepCollectionEquality().hash(_playerCards),const DeepCollectionEquality().hash(_riverCards),state,isPlayerTurn,winner);
+int get hashCode {
+    return Object.hash(runtimeType,gameId,playerId,const DeepCollectionEquality().hash(_playerCards),const DeepCollectionEquality().hash(_riverCards),state,isPlayerTurn,winner);
+}
 
 @override
 String toString() {
-  return 'PlayerGameModel(gameId: $gameId, playerId: $playerId, playerCards: $playerCards, riverCards: $riverCards, state: $state, isPlayerTurn: $isPlayerTurn, winner: $winner)';
+    return 'PlayerGameModel(gameId: $gameId, playerId: $playerId, playerCards: $playerCards, riverCards: $riverCards, state: $state, isPlayerTurn: $isPlayerTurn, winner: $winner)';
 }
 
 

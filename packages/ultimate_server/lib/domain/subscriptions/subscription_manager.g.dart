@@ -10,7 +10,7 @@ part of 'subscription_manager.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(subscriptionManager)
-const subscriptionManagerProvider = SubscriptionManagerProvider._();
+final subscriptionManagerProvider = SubscriptionManagerProvider._();
 
 final class SubscriptionManagerProvider
     extends
@@ -20,7 +20,7 @@ final class SubscriptionManagerProvider
           SubscriptionManager
         >
     with $Provider<SubscriptionManager> {
-  const SubscriptionManagerProvider._()
+  SubscriptionManagerProvider._()
     : super(
         from: null,
         argument: null,
