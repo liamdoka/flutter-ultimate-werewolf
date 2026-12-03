@@ -19,6 +19,12 @@ sealed class GameModel with _$GameModel {
     @Default({}) Map<String, String> votes,
     @Default(GameState.dealing) GameState state,
     @Default(0) int currentTurnIndex,
+
+    /// When the discussion phase ends. Null outside of `discussing`.
+    DateTime? discussionEndsAt,
+
+    /// Set once the game reaches `ended`.
+    Winner? winner,
   }) = _GameModel;
 
   factory GameModel.fromJson(Map<String, dynamic> json) =>
@@ -34,7 +40,6 @@ sealed class PlayerGameModel with _$PlayerGameModel {
     @Default([]) List<GameCard> riverCards,
     @Default(GameState.dealing) GameState state,
     @Default(false) bool isPlayerTurn,
-    @Default(false) bool actionInProgress,
     @Default(0) int discussionTimeRemaining,
     @Default(false) bool hasVoted,
     Winner? winner,

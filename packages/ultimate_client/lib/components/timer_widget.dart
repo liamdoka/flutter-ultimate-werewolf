@@ -16,36 +16,32 @@ class TimerWidget extends ConsumerStatefulWidget {
 class _TimerWidgetState extends ConsumerState<TimerWidget> {
   Timer? _timer;
   late int _secondsRemaining;
-  bool _initialized = false;
 
   @override
   void initState() {
     super.initState();
-    _secondsRemaining = UltimateDurations.discussionTime.inSeconds;
-    _startTimer();
+
+    // The server owns the deadline: seed from the remaining time it sent and
+    // only fall back to the constant when it hasn't supplied one.
+    final remaining = ref.read(gameProvider).discussionTimeRemaining;
+    _secondsRemaining = remaining > 0
+        ? remaining
+        : UltimateDurations.discussionTime.inSeconds;
+
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) return;
+      if (_secondsRemaining <= 0) {
+        timer.cancel();
+        return;
+      }
+      setState(() => _secondsRemaining--);
+    });
   }
 
   @override
   void dispose() {
     _timer?.cancel();
     super.dispose();
-  }
-
-  void _startTimer() {
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      final game = ref.read(gameProvider);
-      if (!_initialized && game.discussionTimeRemaining > 0) {
-        _secondsRemaining = game.discussionTimeRemaining;
-        _initialized = true;
-      }
-      if (_secondsRemaining > 0) {
-        setState(() {
-          _secondsRemaining--;
-        });
-      } else {
-        timer.cancel();
-      }
-    });
   }
 
   String get _formattedTime {

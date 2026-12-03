@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GameModel {
 
- String get id; Map<String, GameCard> get startCards; Map<String, GameCard> get endCards; List<GameCard> get riverCards; List<Set<String>> get turns; Map<String, String> get votes; GameState get state; int get currentTurnIndex;
+ String get id; Map<String, GameCard> get startCards; Map<String, GameCard> get endCards; List<GameCard> get riverCards; List<Set<String>> get turns; Map<String, String> get votes; GameState get state; int get currentTurnIndex;/// When the discussion phase ends. Null outside of `discussing`.
+ DateTime? get discussionEndsAt;/// Set once the game reaches `ended`.
+ Winner? get winner;
 /// Create a copy of GameModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +32,20 @@ $GameModelCopyWith<GameModel> get copyWith => _$GameModelCopyWithImpl<GameModel>
 @override
 bool operator ==(Object other) {
   final _this = this as GameModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameModel&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.startCards, _this.startCards)&&const DeepCollectionEquality().equals(other.endCards, _this.endCards)&&const DeepCollectionEquality().equals(other.riverCards, _this.riverCards)&&const DeepCollectionEquality().equals(other.turns, _this.turns)&&const DeepCollectionEquality().equals(other.votes, _this.votes)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.currentTurnIndex, _this.currentTurnIndex) || other.currentTurnIndex == _this.currentTurnIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameModel&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.startCards, _this.startCards)&&const DeepCollectionEquality().equals(other.endCards, _this.endCards)&&const DeepCollectionEquality().equals(other.riverCards, _this.riverCards)&&const DeepCollectionEquality().equals(other.turns, _this.turns)&&const DeepCollectionEquality().equals(other.votes, _this.votes)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.currentTurnIndex, _this.currentTurnIndex) || other.currentTurnIndex == _this.currentTurnIndex)&&(identical(other.discussionEndsAt, _this.discussionEndsAt) || other.discussionEndsAt == _this.discussionEndsAt)&&(identical(other.winner, _this.winner) || other.winner == _this.winner));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GameModel;
-  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.startCards),const DeepCollectionEquality().hash(_this.endCards),const DeepCollectionEquality().hash(_this.riverCards),const DeepCollectionEquality().hash(_this.turns),const DeepCollectionEquality().hash(_this.votes),_this.state,_this.currentTurnIndex);
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.startCards),const DeepCollectionEquality().hash(_this.endCards),const DeepCollectionEquality().hash(_this.riverCards),const DeepCollectionEquality().hash(_this.turns),const DeepCollectionEquality().hash(_this.votes),_this.state,_this.currentTurnIndex,_this.discussionEndsAt,_this.winner);
 }
 
 @override
 String toString() {
   final _this = this as GameModel;
-  return 'GameModel(id: ${_this.id}, startCards: ${_this.startCards}, endCards: ${_this.endCards}, riverCards: ${_this.riverCards}, turns: ${_this.turns}, votes: ${_this.votes}, state: ${_this.state}, currentTurnIndex: ${_this.currentTurnIndex})';
+  return 'GameModel(id: ${_this.id}, startCards: ${_this.startCards}, endCards: ${_this.endCards}, riverCards: ${_this.riverCards}, turns: ${_this.turns}, votes: ${_this.votes}, state: ${_this.state}, currentTurnIndex: ${_this.currentTurnIndex}, discussionEndsAt: ${_this.discussionEndsAt}, winner: ${_this.winner})';
 }
 
 
@@ -54,7 +56,7 @@ abstract mixin class $GameModelCopyWith<$Res>  {
   factory $GameModelCopyWith(GameModel value, $Res Function(GameModel) _then) = _$GameModelCopyWithImpl;
 @useResult
 $Res call({
- String id, Map<String, GameCard> startCards, Map<String, GameCard> endCards, List<GameCard> riverCards, List<Set<String>> turns, Map<String, String> votes, GameState state, int currentTurnIndex
+ String id, Map<String, GameCard> startCards, Map<String, GameCard> endCards, List<GameCard> riverCards, List<Set<String>> turns, Map<String, String> votes, GameState state, int currentTurnIndex, DateTime? discussionEndsAt, Winner? winner
 });
 
 
@@ -71,7 +73,7 @@ class _$GameModelCopyWithImpl<$Res>
 
 /// Create a copy of GameModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? startCards = null,Object? endCards = null,Object? riverCards = null,Object? turns = null,Object? votes = null,Object? state = null,Object? currentTurnIndex = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? startCards = null,Object? endCards = null,Object? riverCards = null,Object? turns = null,Object? votes = null,Object? state = null,Object? currentTurnIndex = null,Object? discussionEndsAt = freezed,Object? winner = freezed,}) {
   return _then(GameModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,startCards: null == startCards ? _self.startCards : startCards // ignore: cast_nullable_to_non_nullable
@@ -81,7 +83,9 @@ as List<GameCard>,turns: null == turns ? _self.turns : turns // ignore: cast_nul
 as List<Set<String>>,votes: null == votes ? _self.votes : votes // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as GameState,currentTurnIndex: null == currentTurnIndex ? _self.currentTurnIndex : currentTurnIndex // ignore: cast_nullable_to_non_nullable
-as int,
+as int,discussionEndsAt: freezed == discussionEndsAt ? _self.discussionEndsAt : discussionEndsAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,winner: freezed == winner ? _self.winner : winner // ignore: cast_nullable_to_non_nullable
+as Winner?,
   ));
 }
 
@@ -163,10 +167,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Map<String, GameCard> startCards,  Map<String, GameCard> endCards,  List<GameCard> riverCards,  List<Set<String>> turns,  Map<String, String> votes,  GameState state,  int currentTurnIndex)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  Map<String, GameCard> startCards,  Map<String, GameCard> endCards,  List<GameCard> riverCards,  List<Set<String>> turns,  Map<String, String> votes,  GameState state,  int currentTurnIndex,  DateTime? discussionEndsAt,  Winner? winner)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameModel() when $default != null:
-return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.turns,_that.votes,_that.state,_that.currentTurnIndex);case _:
+return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.turns,_that.votes,_that.state,_that.currentTurnIndex,_that.discussionEndsAt,_that.winner);case _:
   return orElse();
 
 }
@@ -184,10 +188,10 @@ return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Map<String, GameCard> startCards,  Map<String, GameCard> endCards,  List<GameCard> riverCards,  List<Set<String>> turns,  Map<String, String> votes,  GameState state,  int currentTurnIndex)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  Map<String, GameCard> startCards,  Map<String, GameCard> endCards,  List<GameCard> riverCards,  List<Set<String>> turns,  Map<String, String> votes,  GameState state,  int currentTurnIndex,  DateTime? discussionEndsAt,  Winner? winner)  $default,) {final _that = this;
 switch (_that) {
 case _GameModel():
-return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.turns,_that.votes,_that.state,_that.currentTurnIndex);}
+return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.turns,_that.votes,_that.state,_that.currentTurnIndex,_that.discussionEndsAt,_that.winner);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -201,10 +205,10 @@ return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Map<String, GameCard> startCards,  Map<String, GameCard> endCards,  List<GameCard> riverCards,  List<Set<String>> turns,  Map<String, String> votes,  GameState state,  int currentTurnIndex)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  Map<String, GameCard> startCards,  Map<String, GameCard> endCards,  List<GameCard> riverCards,  List<Set<String>> turns,  Map<String, String> votes,  GameState state,  int currentTurnIndex,  DateTime? discussionEndsAt,  Winner? winner)?  $default,) {final _that = this;
 switch (_that) {
 case _GameModel() when $default != null:
-return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.turns,_that.votes,_that.state,_that.currentTurnIndex);case _:
+return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.turns,_that.votes,_that.state,_that.currentTurnIndex,_that.discussionEndsAt,_that.winner);case _:
   return null;
 
 }
@@ -216,7 +220,7 @@ return $default(_that.id,_that.startCards,_that.endCards,_that.riverCards,_that.
 @JsonSerializable()
 
 class _GameModel implements GameModel {
-  const _GameModel({required this.id,  Map<String, GameCard> startCards = const {},  Map<String, GameCard> endCards = const {},  List<GameCard> riverCards = const [],  List<Set<String>> turns = const [],  Map<String, String> votes = const {}, this.state = GameState.dealing, this.currentTurnIndex = 0}): _startCards = startCards,_endCards = endCards,_riverCards = riverCards,_turns = turns,_votes = votes;
+  const _GameModel({required this.id,  Map<String, GameCard> startCards = const {},  Map<String, GameCard> endCards = const {},  List<GameCard> riverCards = const [],  List<Set<String>> turns = const [],  Map<String, String> votes = const {}, this.state = GameState.dealing, this.currentTurnIndex = 0, this.discussionEndsAt, this.winner}): _startCards = startCards,_endCards = endCards,_riverCards = riverCards,_turns = turns,_votes = votes;
   factory _GameModel.fromJson(Map<String, dynamic> json) => _$GameModelFromJson(json);
 
 @override final  String id;
@@ -257,6 +261,10 @@ class _GameModel implements GameModel {
 
 @override@JsonKey() final  GameState state;
 @override@JsonKey() final  int currentTurnIndex;
+/// When the discussion phase ends. Null outside of `discussing`.
+@override final  DateTime? discussionEndsAt;
+/// Set once the game reaches `ended`.
+@override final  Winner? winner;
 
 /// Create a copy of GameModel
 /// with the given fields replaced by the non-null parameter values.
@@ -271,18 +279,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameModel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.startCards, _startCards)&&const DeepCollectionEquality().equals(other.endCards, _endCards)&&const DeepCollectionEquality().equals(other.riverCards, _riverCards)&&const DeepCollectionEquality().equals(other.turns, _turns)&&const DeepCollectionEquality().equals(other.votes, _votes)&&(identical(other.state, state) || other.state == state)&&(identical(other.currentTurnIndex, currentTurnIndex) || other.currentTurnIndex == currentTurnIndex));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameModel&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.startCards, _startCards)&&const DeepCollectionEquality().equals(other.endCards, _endCards)&&const DeepCollectionEquality().equals(other.riverCards, _riverCards)&&const DeepCollectionEquality().equals(other.turns, _turns)&&const DeepCollectionEquality().equals(other.votes, _votes)&&(identical(other.state, state) || other.state == state)&&(identical(other.currentTurnIndex, currentTurnIndex) || other.currentTurnIndex == currentTurnIndex)&&(identical(other.discussionEndsAt, discussionEndsAt) || other.discussionEndsAt == discussionEndsAt)&&(identical(other.winner, winner) || other.winner == winner));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_startCards),const DeepCollectionEquality().hash(_endCards),const DeepCollectionEquality().hash(_riverCards),const DeepCollectionEquality().hash(_turns),const DeepCollectionEquality().hash(_votes),state,currentTurnIndex);
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_startCards),const DeepCollectionEquality().hash(_endCards),const DeepCollectionEquality().hash(_riverCards),const DeepCollectionEquality().hash(_turns),const DeepCollectionEquality().hash(_votes),state,currentTurnIndex,discussionEndsAt,winner);
 }
 
 @override
 String toString() {
-    return 'GameModel(id: $id, startCards: $startCards, endCards: $endCards, riverCards: $riverCards, turns: $turns, votes: $votes, state: $state, currentTurnIndex: $currentTurnIndex)';
+    return 'GameModel(id: $id, startCards: $startCards, endCards: $endCards, riverCards: $riverCards, turns: $turns, votes: $votes, state: $state, currentTurnIndex: $currentTurnIndex, discussionEndsAt: $discussionEndsAt, winner: $winner)';
 }
 
 
@@ -293,7 +301,7 @@ abstract mixin class _$GameModelCopyWith<$Res> implements $GameModelCopyWith<$Re
   factory _$GameModelCopyWith(_GameModel value, $Res Function(_GameModel) _then) = __$GameModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, Map<String, GameCard> startCards, Map<String, GameCard> endCards, List<GameCard> riverCards, List<Set<String>> turns, Map<String, String> votes, GameState state, int currentTurnIndex
+ String id, Map<String, GameCard> startCards, Map<String, GameCard> endCards, List<GameCard> riverCards, List<Set<String>> turns, Map<String, String> votes, GameState state, int currentTurnIndex, DateTime? discussionEndsAt, Winner? winner
 });
 
 
@@ -310,7 +318,7 @@ class __$GameModelCopyWithImpl<$Res>
 
 /// Create a copy of GameModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? startCards = null,Object? endCards = null,Object? riverCards = null,Object? turns = null,Object? votes = null,Object? state = null,Object? currentTurnIndex = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? startCards = null,Object? endCards = null,Object? riverCards = null,Object? turns = null,Object? votes = null,Object? state = null,Object? currentTurnIndex = null,Object? discussionEndsAt = freezed,Object? winner = freezed,}) {
   return _then(_GameModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,startCards: null == startCards ? _self._startCards : startCards // ignore: cast_nullable_to_non_nullable
@@ -320,7 +328,9 @@ as List<GameCard>,turns: null == turns ? _self._turns : turns // ignore: cast_nu
 as List<Set<String>>,votes: null == votes ? _self._votes : votes // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as GameState,currentTurnIndex: null == currentTurnIndex ? _self.currentTurnIndex : currentTurnIndex // ignore: cast_nullable_to_non_nullable
-as int,
+as int,discussionEndsAt: freezed == discussionEndsAt ? _self.discussionEndsAt : discussionEndsAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,winner: freezed == winner ? _self.winner : winner // ignore: cast_nullable_to_non_nullable
+as Winner?,
   ));
 }
 
@@ -331,7 +341,7 @@ as int,
 /// @nodoc
 mixin _$PlayerGameModel {
 
- String get gameId; String get playerId; Map<String, GameCard> get playerCards; List<GameCard> get riverCards; GameState get state; bool get isPlayerTurn; bool get actionInProgress; int get discussionTimeRemaining; bool get hasVoted; Winner? get winner;
+ String get gameId; String get playerId; Map<String, GameCard> get playerCards; List<GameCard> get riverCards; GameState get state; bool get isPlayerTurn; int get discussionTimeRemaining; bool get hasVoted; Winner? get winner;
 /// Create a copy of PlayerGameModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -345,20 +355,20 @@ $PlayerGameModelCopyWith<PlayerGameModel> get copyWith => _$PlayerGameModelCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as PlayerGameModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerGameModel&&(identical(other.gameId, _this.gameId) || other.gameId == _this.gameId)&&(identical(other.playerId, _this.playerId) || other.playerId == _this.playerId)&&const DeepCollectionEquality().equals(other.playerCards, _this.playerCards)&&const DeepCollectionEquality().equals(other.riverCards, _this.riverCards)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.isPlayerTurn, _this.isPlayerTurn) || other.isPlayerTurn == _this.isPlayerTurn)&&(identical(other.actionInProgress, _this.actionInProgress) || other.actionInProgress == _this.actionInProgress)&&(identical(other.discussionTimeRemaining, _this.discussionTimeRemaining) || other.discussionTimeRemaining == _this.discussionTimeRemaining)&&(identical(other.hasVoted, _this.hasVoted) || other.hasVoted == _this.hasVoted)&&(identical(other.winner, _this.winner) || other.winner == _this.winner));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerGameModel&&(identical(other.gameId, _this.gameId) || other.gameId == _this.gameId)&&(identical(other.playerId, _this.playerId) || other.playerId == _this.playerId)&&const DeepCollectionEquality().equals(other.playerCards, _this.playerCards)&&const DeepCollectionEquality().equals(other.riverCards, _this.riverCards)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.isPlayerTurn, _this.isPlayerTurn) || other.isPlayerTurn == _this.isPlayerTurn)&&(identical(other.discussionTimeRemaining, _this.discussionTimeRemaining) || other.discussionTimeRemaining == _this.discussionTimeRemaining)&&(identical(other.hasVoted, _this.hasVoted) || other.hasVoted == _this.hasVoted)&&(identical(other.winner, _this.winner) || other.winner == _this.winner));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PlayerGameModel;
-  return Object.hash(runtimeType,_this.gameId,_this.playerId,const DeepCollectionEquality().hash(_this.playerCards),const DeepCollectionEquality().hash(_this.riverCards),_this.state,_this.isPlayerTurn,_this.actionInProgress,_this.discussionTimeRemaining,_this.hasVoted,_this.winner);
+  return Object.hash(runtimeType,_this.gameId,_this.playerId,const DeepCollectionEquality().hash(_this.playerCards),const DeepCollectionEquality().hash(_this.riverCards),_this.state,_this.isPlayerTurn,_this.discussionTimeRemaining,_this.hasVoted,_this.winner);
 }
 
 @override
 String toString() {
   final _this = this as PlayerGameModel;
-  return 'PlayerGameModel(gameId: ${_this.gameId}, playerId: ${_this.playerId}, playerCards: ${_this.playerCards}, riverCards: ${_this.riverCards}, state: ${_this.state}, isPlayerTurn: ${_this.isPlayerTurn}, actionInProgress: ${_this.actionInProgress}, discussionTimeRemaining: ${_this.discussionTimeRemaining}, hasVoted: ${_this.hasVoted}, winner: ${_this.winner})';
+  return 'PlayerGameModel(gameId: ${_this.gameId}, playerId: ${_this.playerId}, playerCards: ${_this.playerCards}, riverCards: ${_this.riverCards}, state: ${_this.state}, isPlayerTurn: ${_this.isPlayerTurn}, discussionTimeRemaining: ${_this.discussionTimeRemaining}, hasVoted: ${_this.hasVoted}, winner: ${_this.winner})';
 }
 
 
@@ -369,7 +379,7 @@ abstract mixin class $PlayerGameModelCopyWith<$Res>  {
   factory $PlayerGameModelCopyWith(PlayerGameModel value, $Res Function(PlayerGameModel) _then) = _$PlayerGameModelCopyWithImpl;
 @useResult
 $Res call({
- String gameId, String playerId, Map<String, GameCard> playerCards, List<GameCard> riverCards, GameState state, bool isPlayerTurn, bool actionInProgress, int discussionTimeRemaining, bool hasVoted, Winner? winner
+ String gameId, String playerId, Map<String, GameCard> playerCards, List<GameCard> riverCards, GameState state, bool isPlayerTurn, int discussionTimeRemaining, bool hasVoted, Winner? winner
 });
 
 
@@ -386,7 +396,7 @@ class _$PlayerGameModelCopyWithImpl<$Res>
 
 /// Create a copy of PlayerGameModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? gameId = null,Object? playerId = null,Object? playerCards = null,Object? riverCards = null,Object? state = null,Object? isPlayerTurn = null,Object? actionInProgress = null,Object? discussionTimeRemaining = null,Object? hasVoted = null,Object? winner = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? gameId = null,Object? playerId = null,Object? playerCards = null,Object? riverCards = null,Object? state = null,Object? isPlayerTurn = null,Object? discussionTimeRemaining = null,Object? hasVoted = null,Object? winner = freezed,}) {
   return _then(PlayerGameModel(
 gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
 as String,playerId: null == playerId ? _self.playerId : playerId // ignore: cast_nullable_to_non_nullable
@@ -394,7 +404,6 @@ as String,playerCards: null == playerCards ? _self.playerCards : playerCards // 
 as Map<String, GameCard>,riverCards: null == riverCards ? _self.riverCards : riverCards // ignore: cast_nullable_to_non_nullable
 as List<GameCard>,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as GameState,isPlayerTurn: null == isPlayerTurn ? _self.isPlayerTurn : isPlayerTurn // ignore: cast_nullable_to_non_nullable
-as bool,actionInProgress: null == actionInProgress ? _self.actionInProgress : actionInProgress // ignore: cast_nullable_to_non_nullable
 as bool,discussionTimeRemaining: null == discussionTimeRemaining ? _self.discussionTimeRemaining : discussionTimeRemaining // ignore: cast_nullable_to_non_nullable
 as int,hasVoted: null == hasVoted ? _self.hasVoted : hasVoted // ignore: cast_nullable_to_non_nullable
 as bool,winner: freezed == winner ? _self.winner : winner // ignore: cast_nullable_to_non_nullable
@@ -480,10 +489,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String gameId,  String playerId,  Map<String, GameCard> playerCards,  List<GameCard> riverCards,  GameState state,  bool isPlayerTurn,  bool actionInProgress,  int discussionTimeRemaining,  bool hasVoted,  Winner? winner)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String gameId,  String playerId,  Map<String, GameCard> playerCards,  List<GameCard> riverCards,  GameState state,  bool isPlayerTurn,  int discussionTimeRemaining,  bool hasVoted,  Winner? winner)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlayerGameModel() when $default != null:
-return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_that.state,_that.isPlayerTurn,_that.actionInProgress,_that.discussionTimeRemaining,_that.hasVoted,_that.winner);case _:
+return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_that.state,_that.isPlayerTurn,_that.discussionTimeRemaining,_that.hasVoted,_that.winner);case _:
   return orElse();
 
 }
@@ -501,10 +510,10 @@ return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String gameId,  String playerId,  Map<String, GameCard> playerCards,  List<GameCard> riverCards,  GameState state,  bool isPlayerTurn,  bool actionInProgress,  int discussionTimeRemaining,  bool hasVoted,  Winner? winner)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String gameId,  String playerId,  Map<String, GameCard> playerCards,  List<GameCard> riverCards,  GameState state,  bool isPlayerTurn,  int discussionTimeRemaining,  bool hasVoted,  Winner? winner)  $default,) {final _that = this;
 switch (_that) {
 case _PlayerGameModel():
-return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_that.state,_that.isPlayerTurn,_that.actionInProgress,_that.discussionTimeRemaining,_that.hasVoted,_that.winner);}
+return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_that.state,_that.isPlayerTurn,_that.discussionTimeRemaining,_that.hasVoted,_that.winner);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -518,10 +527,10 @@ return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String gameId,  String playerId,  Map<String, GameCard> playerCards,  List<GameCard> riverCards,  GameState state,  bool isPlayerTurn,  bool actionInProgress,  int discussionTimeRemaining,  bool hasVoted,  Winner? winner)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String gameId,  String playerId,  Map<String, GameCard> playerCards,  List<GameCard> riverCards,  GameState state,  bool isPlayerTurn,  int discussionTimeRemaining,  bool hasVoted,  Winner? winner)?  $default,) {final _that = this;
 switch (_that) {
 case _PlayerGameModel() when $default != null:
-return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_that.state,_that.isPlayerTurn,_that.actionInProgress,_that.discussionTimeRemaining,_that.hasVoted,_that.winner);case _:
+return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_that.state,_that.isPlayerTurn,_that.discussionTimeRemaining,_that.hasVoted,_that.winner);case _:
   return null;
 
 }
@@ -533,7 +542,7 @@ return $default(_that.gameId,_that.playerId,_that.playerCards,_that.riverCards,_
 @JsonSerializable()
 
 class _PlayerGameModel implements PlayerGameModel {
-  const _PlayerGameModel({required this.gameId, required this.playerId,  Map<String, GameCard> playerCards = const {},  List<GameCard> riverCards = const [], this.state = GameState.dealing, this.isPlayerTurn = false, this.actionInProgress = false, this.discussionTimeRemaining = 0, this.hasVoted = false, this.winner}): _playerCards = playerCards,_riverCards = riverCards;
+  const _PlayerGameModel({required this.gameId, required this.playerId,  Map<String, GameCard> playerCards = const {},  List<GameCard> riverCards = const [], this.state = GameState.dealing, this.isPlayerTurn = false, this.discussionTimeRemaining = 0, this.hasVoted = false, this.winner}): _playerCards = playerCards,_riverCards = riverCards;
   factory _PlayerGameModel.fromJson(Map<String, dynamic> json) => _$PlayerGameModelFromJson(json);
 
 @override final  String gameId;
@@ -554,7 +563,6 @@ class _PlayerGameModel implements PlayerGameModel {
 
 @override@JsonKey() final  GameState state;
 @override@JsonKey() final  bool isPlayerTurn;
-@override@JsonKey() final  bool actionInProgress;
 @override@JsonKey() final  int discussionTimeRemaining;
 @override@JsonKey() final  bool hasVoted;
 @override final  Winner? winner;
@@ -572,18 +580,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerGameModel&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.playerId, playerId) || other.playerId == playerId)&&const DeepCollectionEquality().equals(other.playerCards, _playerCards)&&const DeepCollectionEquality().equals(other.riverCards, _riverCards)&&(identical(other.state, state) || other.state == state)&&(identical(other.isPlayerTurn, isPlayerTurn) || other.isPlayerTurn == isPlayerTurn)&&(identical(other.actionInProgress, actionInProgress) || other.actionInProgress == actionInProgress)&&(identical(other.discussionTimeRemaining, discussionTimeRemaining) || other.discussionTimeRemaining == discussionTimeRemaining)&&(identical(other.hasVoted, hasVoted) || other.hasVoted == hasVoted)&&(identical(other.winner, winner) || other.winner == winner));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerGameModel&&(identical(other.gameId, gameId) || other.gameId == gameId)&&(identical(other.playerId, playerId) || other.playerId == playerId)&&const DeepCollectionEquality().equals(other.playerCards, _playerCards)&&const DeepCollectionEquality().equals(other.riverCards, _riverCards)&&(identical(other.state, state) || other.state == state)&&(identical(other.isPlayerTurn, isPlayerTurn) || other.isPlayerTurn == isPlayerTurn)&&(identical(other.discussionTimeRemaining, discussionTimeRemaining) || other.discussionTimeRemaining == discussionTimeRemaining)&&(identical(other.hasVoted, hasVoted) || other.hasVoted == hasVoted)&&(identical(other.winner, winner) || other.winner == winner));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,gameId,playerId,const DeepCollectionEquality().hash(_playerCards),const DeepCollectionEquality().hash(_riverCards),state,isPlayerTurn,actionInProgress,discussionTimeRemaining,hasVoted,winner);
+    return Object.hash(runtimeType,gameId,playerId,const DeepCollectionEquality().hash(_playerCards),const DeepCollectionEquality().hash(_riverCards),state,isPlayerTurn,discussionTimeRemaining,hasVoted,winner);
 }
 
 @override
 String toString() {
-    return 'PlayerGameModel(gameId: $gameId, playerId: $playerId, playerCards: $playerCards, riverCards: $riverCards, state: $state, isPlayerTurn: $isPlayerTurn, actionInProgress: $actionInProgress, discussionTimeRemaining: $discussionTimeRemaining, hasVoted: $hasVoted, winner: $winner)';
+    return 'PlayerGameModel(gameId: $gameId, playerId: $playerId, playerCards: $playerCards, riverCards: $riverCards, state: $state, isPlayerTurn: $isPlayerTurn, discussionTimeRemaining: $discussionTimeRemaining, hasVoted: $hasVoted, winner: $winner)';
 }
 
 
@@ -594,7 +602,7 @@ abstract mixin class _$PlayerGameModelCopyWith<$Res> implements $PlayerGameModel
   factory _$PlayerGameModelCopyWith(_PlayerGameModel value, $Res Function(_PlayerGameModel) _then) = __$PlayerGameModelCopyWithImpl;
 @override @useResult
 $Res call({
- String gameId, String playerId, Map<String, GameCard> playerCards, List<GameCard> riverCards, GameState state, bool isPlayerTurn, bool actionInProgress, int discussionTimeRemaining, bool hasVoted, Winner? winner
+ String gameId, String playerId, Map<String, GameCard> playerCards, List<GameCard> riverCards, GameState state, bool isPlayerTurn, int discussionTimeRemaining, bool hasVoted, Winner? winner
 });
 
 
@@ -611,7 +619,7 @@ class __$PlayerGameModelCopyWithImpl<$Res>
 
 /// Create a copy of PlayerGameModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? gameId = null,Object? playerId = null,Object? playerCards = null,Object? riverCards = null,Object? state = null,Object? isPlayerTurn = null,Object? actionInProgress = null,Object? discussionTimeRemaining = null,Object? hasVoted = null,Object? winner = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? gameId = null,Object? playerId = null,Object? playerCards = null,Object? riverCards = null,Object? state = null,Object? isPlayerTurn = null,Object? discussionTimeRemaining = null,Object? hasVoted = null,Object? winner = freezed,}) {
   return _then(_PlayerGameModel(
 gameId: null == gameId ? _self.gameId : gameId // ignore: cast_nullable_to_non_nullable
 as String,playerId: null == playerId ? _self.playerId : playerId // ignore: cast_nullable_to_non_nullable
@@ -619,7 +627,6 @@ as String,playerCards: null == playerCards ? _self._playerCards : playerCards //
 as Map<String, GameCard>,riverCards: null == riverCards ? _self._riverCards : riverCards // ignore: cast_nullable_to_non_nullable
 as List<GameCard>,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as GameState,isPlayerTurn: null == isPlayerTurn ? _self.isPlayerTurn : isPlayerTurn // ignore: cast_nullable_to_non_nullable
-as bool,actionInProgress: null == actionInProgress ? _self.actionInProgress : actionInProgress // ignore: cast_nullable_to_non_nullable
 as bool,discussionTimeRemaining: null == discussionTimeRemaining ? _self.discussionTimeRemaining : discussionTimeRemaining // ignore: cast_nullable_to_non_nullable
 as int,hasVoted: null == hasVoted ? _self.hasVoted : hasVoted // ignore: cast_nullable_to_non_nullable
 as bool,winner: freezed == winner ? _self.winner : winner // ignore: cast_nullable_to_non_nullable

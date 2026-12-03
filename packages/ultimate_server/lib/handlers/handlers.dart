@@ -12,7 +12,7 @@ import 'package:ultimate_server/domain/socket/socket_service.dart'
 import 'package:ultimate_server/domain/subscriptions/subscription_manager.dart'
     hide subscriptionManager;
 import 'package:ultimate_server/utils/game_helpers.dart';
-import 'package:ultimate_shared/constants/durations.dart';
+import 'package:ultimate_server/utils/game_timings.dart';
 import 'package:ultimate_shared/models/actions/action_model.dart';
 import 'package:ultimate_shared/models/actions/client_action.dart';
 import 'package:ultimate_shared/models/actions/game_action.dart';
@@ -46,7 +46,18 @@ class ServerHandler {
   final IPlayerService playerService;
   final ISocketService socketService;
   final SubscriptionManager subscriptionManager;
+  final GameTimings timings;
+
   final Map<String, Timer> _lobbyStartTimers = {};
+
+  /// Pending discussion/voting deadline, keyed by game id.
+  final Map<String, Timer> _phaseTimers = {};
+
+  /// Players that have finished the current turn, keyed by game id.
+  final Map<String, Set<String>> _currentTurnCompletions = {};
+
+  /// Players that have seen their dealt card, keyed by game id.
+  final Map<String, Set<String>> _dealingCompletions = {};
 
   ServerHandler({
     required this.gameService,
@@ -54,18 +65,40 @@ class ServerHandler {
     required this.playerService,
     required this.socketService,
     required this.subscriptionManager,
+    this.timings = const GameTimings(),
   });
 
-  void handleAction(ActionModel action, {required WebSocketChannel socket}) {
+  Future<void> handleAction(
+    ActionModel action, {
+    required WebSocketChannel socket,
+  }) async {
     switch (action.type) {
       case ActionType.server:
         final serverAction = ServerAction.fromJson(action.payload);
-        _handleServerAction(serverAction, socket: socket);
+        await _handleServerAction(serverAction, socket: socket);
       case ActionType.game:
         final gameAction = GameAction.fromJson(action.payload);
-        _handleGameAction(gameAction, socket: socket);
-      default:
-        print(action);
+        await _handleGameAction(gameAction, socket: socket);
+      case ActionType.client:
+        logger.warning(
+          "Ignoring client action from socket '${socket.id}': $action",
+        );
     }
+  }
+
+  void _startPhaseTimer(
+    String gameId,
+    Duration duration,
+    Future<void> Function() onExpire,
+  ) {
+    _cancelPhaseTimer(gameId);
+    _phaseTimers[gameId] = Timer(duration, () {
+      _phaseTimers.remove(gameId);
+      unawaited(onExpire());
+    });
+  }
+
+  void _cancelPhaseTimer(String gameId) {
+    _phaseTimers.remove(gameId)?.cancel();
   }
 }

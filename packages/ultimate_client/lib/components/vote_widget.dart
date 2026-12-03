@@ -4,6 +4,7 @@ import 'package:ultimate_client/constants/sizes.dart';
 import 'package:ultimate_client/domain/client/client_provider.dart';
 import 'package:ultimate_client/domain/game_provider.dart';
 import 'package:ultimate_client/domain/lobby/lobby_provider.dart';
+import 'package:ultimate_client/domain/player/player_provider.dart';
 import 'package:ultimate_shared/models/actions/game_action.dart';
 
 class VoteWidget extends ConsumerWidget {
@@ -13,7 +14,7 @@ class VoteWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final game = ref.watch(gameProvider);
     final lobby = ref.watch(lobbyProvider);
-    final client = ref.watch(clientProvider);
+    final player = ref.watch(playerProvider);
     final hasVoted = game.hasVoted;
 
     return Column(
@@ -43,9 +44,7 @@ class VoteWidget extends ConsumerWidget {
           alignment: WrapAlignment.center,
           spacing: Spacing.sm,
           runSpacing: Spacing.sm,
-          children: lobby.players.where((p) => p.id != client.nickname).map((
-            player,
-          ) {
+          children: lobby.players.where((p) => p.id != player.id).map((player) {
             return _VoteButton(
               nickname: player.nickname,
               isDisabled: hasVoted,
