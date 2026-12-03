@@ -82,6 +82,10 @@ class Client extends _$Client {
     state.socket.send(.game(action));
   }
 
+  void clearError() {
+    state = state.copyWith(error: null);
+  }
+
   void _handleAction(ActionModel action) {
     switch (action.type) {
       case ActionType.server:
@@ -113,6 +117,9 @@ class Client extends _$Client {
       case ServerLeaveLobby():
         ref.read(appRouterProvider).replaceAll([const LoginRoute()]);
         ref.invalidateSelf();
+
+      case ServerError(:final message):
+        state = state.copyWith(error: message);
 
       case ServerCreateLobby():
       case ServerSyncLobby():

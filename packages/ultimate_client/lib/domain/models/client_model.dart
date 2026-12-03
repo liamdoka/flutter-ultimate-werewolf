@@ -12,6 +12,9 @@ sealed class ClientModel with _$ClientModel {
     String? nickname,
     String? roomCode,
     @Default(ConnectionState.connecting) ConnectionState connectionState,
+
+    /// The last message the server rejected, shown once and then cleared.
+    String? error,
   }) = _ClientModel;
 
   const ClientModel._();

@@ -101,4 +101,13 @@ class ServerHandler {
   void _cancelPhaseTimer(String gameId) {
     _phaseTimers.remove(gameId)?.cancel();
   }
+
+  /// Tells the player that what they asked for could not be done.
+  ///
+  /// Only used for things a player can act on; protocol violations are logged
+  /// and ignored so a misbehaving client cannot make the server chatty.
+  void _replyError(WebSocketChannel socket, String message) {
+    logger.warning("Rejecting request from '${socket.id}': $message");
+    socket.send(.server(.error(message)));
+  }
 }
