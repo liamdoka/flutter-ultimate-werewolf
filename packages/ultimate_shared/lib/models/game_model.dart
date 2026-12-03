@@ -34,6 +34,9 @@ sealed class PlayerGameModel with _$PlayerGameModel {
     @Default([]) List<GameCard> riverCards,
     @Default(GameState.dealing) GameState state,
     @Default(false) bool isPlayerTurn,
+    @Default(false) bool actionInProgress,
+    @Default(0) int discussionTimeRemaining,
+    @Default(false) bool hasVoted,
     Winner? winner,
   }) = _PlayerGameModel;
 

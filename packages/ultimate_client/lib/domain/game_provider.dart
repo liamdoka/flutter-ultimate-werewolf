@@ -22,4 +22,16 @@ class Game extends _$Game {
   void setState(GameState gameState) {
     state = state.copyWith(state: gameState);
   }
+
+  void setActionInProgress(bool inProgress) {
+    state = state.copyWith(actionInProgress: inProgress);
+  }
+
+  void setDiscussionTimeRemaining(int seconds) {
+    state = state.copyWith(discussionTimeRemaining: seconds);
+  }
+
+  void setHasVoted(bool voted) {
+    state = state.copyWith(hasVoted: voted);
+  }
 }

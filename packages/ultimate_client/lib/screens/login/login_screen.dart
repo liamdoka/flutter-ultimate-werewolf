@@ -27,98 +27,101 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      spacing: BigSpacing.lg,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text("Ultimate Werewolf", style: context.fonts.headlineLarge),
-        Container(
-          padding: const EdgeInsets.all(Spacing.xl),
-          decoration: BoxDecoration(
-            borderRadius: Rounding.md,
-            color: context.colors.surfaceContainer,
-          ),
-          constraints: const BoxConstraints(maxWidth: BoxSizes.md),
-          child: Column(
-            spacing: Spacing.xl,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                "Join room",
-                style: context.fonts.titleLarge,
-                textAlign: TextAlign.center,
-              ),
-              TextField(
-                controller: nicknameController,
-                decoration: context.inputDecoration.copyWith(
-                  labelText: "Nickname*",
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(Spacing.md),
+      child: Column(
+        spacing: BigSpacing.lg,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text("Ultimate Werewolf", style: context.fonts.headlineLarge),
+          Container(
+            padding: const EdgeInsets.all(Spacing.xl),
+            decoration: BoxDecoration(
+              borderRadius: Rounding.md,
+              color: context.colors.surfaceContainer,
+            ),
+            constraints: const BoxConstraints(maxWidth: BoxSizes.md),
+            child: Column(
+              spacing: Spacing.xl,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  "Join room",
+                  style: context.fonts.titleLarge,
+                  textAlign: TextAlign.center,
                 ),
-              ),
-              FilledButton.tonal(
-                onPressed: () {
-                  ref
-                      .read(clientProvider.notifier)
-                      .sendServerAction(
-                        ServerAction.createLobby(nicknameController.text),
-                      );
-                },
-                style: FilledButton.styleFrom(
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: Rounding.sm,
+                TextField(
+                  controller: nicknameController,
+                  decoration: context.inputDecoration.copyWith(
+                    labelText: "Nickname*",
                   ),
                 ),
-                child: const Text("Create game"),
-              ),
-              Text(
-                "- or -",
-                style: context.fonts.bodySmall?.copyWith(
-                  color: context.colors.secondary,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              Row(
-                spacing: Spacing.sm,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: codeController,
-                      decoration: context.inputDecoration.copyWith(
-                        labelText: "Code",
-                      ),
+                FilledButton.tonal(
+                  onPressed: () {
+                    ref
+                        .read(clientProvider.notifier)
+                        .sendServerAction(
+                          ServerAction.createLobby(nicknameController.text),
+                        );
+                  },
+                  style: FilledButton.styleFrom(
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: Rounding.sm,
                     ),
                   ),
-                  IconButton.filledTonal(
-                    style: IconButton.styleFrom(
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: Rounding.sm,
+                  child: const Text("Create game"),
+                ),
+                Text(
+                  "- or -",
+                  style: context.fonts.bodySmall?.copyWith(
+                    color: context.colors.secondary,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                Row(
+                  spacing: Spacing.sm,
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: codeController,
+                        decoration: context.inputDecoration.copyWith(
+                          labelText: "Code",
+                        ),
                       ),
                     ),
-                    onPressed: () {
-                      ref
-                          .read(clientProvider.notifier)
-                          .sendServerAction(
-                            ServerAction.joinLobby(
-                              nicknameController.text,
-                              codeController.text,
-                            ),
-                          );
-                    },
-                    icon: const Icon(Icons.check),
-                  ),
-                ],
-              ),
-            ],
+                    IconButton.filledTonal(
+                      style: IconButton.styleFrom(
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: Rounding.sm,
+                        ),
+                      ),
+                      onPressed: () {
+                        ref
+                            .read(clientProvider.notifier)
+                            .sendServerAction(
+                              ServerAction.joinLobby(
+                                nicknameController.text,
+                                codeController.text,
+                              ),
+                            );
+                      },
+                      icon: const Icon(Icons.check),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-        FilledButton(
-          onPressed: () {
-            ref
-                .read(clientProvider.notifier)
-                .sendServerAction(const ServerAction.unknown());
-          },
-          child: const Text("Send unknown"),
-        ),
-      ],
+          FilledButton(
+            onPressed: () {
+              ref
+                  .read(clientProvider.notifier)
+                  .sendServerAction(const ServerAction.unknown());
+            },
+            child: const Text("Send unknown"),
+          ),
+        ],
+      ),
     );
   }
 }

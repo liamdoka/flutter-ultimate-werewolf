@@ -40,7 +40,7 @@ final class GameProvider extends $NotifierProvider<Game, PlayerGameModel> {
   }
 }
 
-String _$gameHash() => r'c6acbc4b62881204b15d58270c6b9f211be15aea';
+String _$gameHash() => r'a56026d0e138f05bd3b390208a205d37705a2580';
 
 abstract class _$Game extends $Notifier<PlayerGameModel> {
   PlayerGameModel build();
