@@ -26,6 +26,15 @@ sealed class ServerAction with _$ServerAction {
   /// connecting, and again after a reconnect.
   const factory ServerAction.identify(String playerId) = ServerIdentify;
 
+  /// Host only: remove a player from the lobby before the game starts.
+  const factory ServerAction.kickPlayer(String playerId) = ServerKickPlayer;
+
+  /// Host only: abandon the current game and go back to the lobby.
+  const factory ServerAction.cancelGame() = ServerCancelGame;
+
+  /// Host only: deal a new game to the same lobby.
+  const factory ServerAction.playAgain() = ServerPlayAgain;
+
   /// Something the player did could not be done. The client shows this to the
   /// player; it is never a raw internal error.
   const factory ServerAction.error(String message) = ServerError;

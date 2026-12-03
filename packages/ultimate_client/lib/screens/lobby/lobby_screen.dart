@@ -24,6 +24,7 @@ class LobbyScreen extends ConsumerWidget {
     final lobby = ref.watch(lobbyProvider);
     final client = ref.watch(clientProvider);
     final player = ref.watch(playerProvider);
+    final isHost = lobby.admin == player.id;
 
     if (client.isNotInLobby) {
       context.router.replaceAll([const LoginRoute()]);
@@ -66,7 +67,14 @@ class LobbyScreen extends ConsumerWidget {
                           if (player.nickname == client.nickname) {
                             return ClientPlayerTile(client: client);
                           }
-                          return PlayerTile(player: player);
+                          return PlayerTile(
+                            player: player,
+                            onKick: isHost
+                                ? () => ref.client.sendServerAction(
+                                    ServerAction.kickPlayer(player.id),
+                                  )
+                                : null,
+                          );
                         }).toList(),
                       ),
                     ],
@@ -75,19 +83,36 @@ class LobbyScreen extends ConsumerWidget {
                   if (lobby.state case LobbyState.starting)
                     const LobbyStartingWidget(),
 
-                  // Ready button
-                  FilledButton.tonalIcon(
-                    style: FilledButton.styleFrom(
-                      backgroundColor: player.isReady ? Colors.green : null,
-                      foregroundColor: player.isReady ? Colors.white : null,
-                    ),
-                    onPressed: () => ref.client.sendServerAction(
-                      ServerAction.setReady(!player.isReady),
-                    ),
-                    label: Text(player.isReady ? "Waiting" : "Ready"),
-                    icon: player.isReady
-                        ? const Icon(Icons.more_horiz)
-                        : const Icon(Icons.check),
+                  Row(
+                    spacing: Spacing.sm,
+                    children: [
+                      Expanded(
+                        child: FilledButton.tonalIcon(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: player.isReady
+                                ? Colors.green
+                                : null,
+                            foregroundColor: player.isReady
+                                ? Colors.white
+                                : null,
+                          ),
+                          onPressed: () => ref.client.sendServerAction(
+                            ServerAction.setReady(!player.isReady),
+                          ),
+                          label: Text(player.isReady ? "Waiting" : "Ready"),
+                          icon: player.isReady
+                              ? const Icon(Icons.more_horiz)
+                              : const Icon(Icons.check),
+                        ),
+                      ),
+                      IconButton.filledTonal(
+                        tooltip: "Leave lobby",
+                        onPressed: () => ref.client.sendServerAction(
+                          ServerAction.leaveLobby(lobby.id),
+                        ),
+                        icon: const Icon(Icons.logout),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -102,11 +127,14 @@ class LobbyScreen extends ConsumerWidget {
 class PlayerTile extends StatelessWidget {
   final PlayerModel player;
 
-  const PlayerTile({super.key, required this.player});
+  /// Only set for the host, and never for the host themselves.
+  final VoidCallback? onKick;
+
+  const PlayerTile({super.key, required this.player, this.onKick});
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
+    final tile = TextButton(
       style: TextButton.styleFrom(
         backgroundColor: context.colors.surfaceContainerHigh,
         shape: player.isReady
@@ -123,6 +151,21 @@ class PlayerTile extends StatelessWidget {
           color: player.isOnline ? null : context.colors.onSurfaceVariant,
         ),
       ),
+    );
+
+    if (onKick == null) return tile;
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        tile,
+        IconButton(
+          tooltip: "Remove ${player.nickname}",
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.close, size: 18),
+          onPressed: onKick,
+        ),
+      ],
     );
   }
 }

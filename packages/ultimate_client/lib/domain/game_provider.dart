@@ -16,7 +16,14 @@ class Game extends _$Game {
   }
 
   void setGame(PlayerGameModel game) {
+    final wasDealing = state.state == GameState.dealing;
     state = game;
+
+    // A new deal (the host started another game) needs the client to confirm
+    // it has seen its card, exactly like the first game does.
+    if (game.state == GameState.dealing && !wasDealing) {
+      ref.client.sendGameAction(const GameAction.initialize());
+    }
   }
 
   void setState(GameState gameState) {

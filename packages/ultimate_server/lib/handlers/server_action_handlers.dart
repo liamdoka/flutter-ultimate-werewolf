@@ -51,6 +51,15 @@ extension ServerActionHandlers on ServerHandler {
           nickname: validatedNickname,
         );
 
+      case ServerKickPlayer(:final playerId):
+        await _handleKick(socket, playerId);
+
+      case ServerCancelGame():
+        await _handleCancelGame(socket);
+
+      case ServerPlayAgain():
+        await _handlePlayAgain(socket);
+
       case ServerUpdateLobby(:final lobby):
         await lobbyService.updateLobby(lobby);
 
@@ -106,6 +115,7 @@ extension ServerActionHandlers on ServerHandler {
           _playerRemovalTimers.remove(player.id)?.cancel();
           await _removePlayer(player.copyWith(socketId: null));
         }
+        socket.send(.server(.leaveLobby(player?.roomCode ?? '')));
 
       case ServerSetReady(:final isReady):
         final player = await _playerFor(socket);
@@ -222,6 +232,125 @@ extension ServerActionHandlers on ServerHandler {
     return roomCode;
   }
 
+  /// The player making the request, if they are the lobby's host.
+  Future<({PlayerModel player, LobbyModel lobby})?> _requireHost(
+    WebSocketChannel socket,
+  ) async {
+    final player = await _playerFor(socket);
+    if (player == null) {
+      logger.severe("No player for socket '${socket.id}'");
+      return null;
+    }
+
+    final lobby = await lobbyService.getLobbyById(player.roomCode);
+    if (lobby == null) {
+      _replyError(socket, 'That lobby no longer exists');
+      return null;
+    }
+
+    if (lobby.admin != player.id) {
+      _replyError(socket, 'Only the host can do that');
+      return null;
+    }
+
+    return (player: player, lobby: lobby);
+  }
+
+  Future<void> _handleKick(WebSocketChannel socket, String playerId) async {
+    final host = await _requireHost(socket);
+    if (host == null) return;
+
+    if (playerId == host.player.id) {
+      _replyError(socket, "You can't remove yourself");
+      return;
+    }
+
+    final target = await playerService.getPlayerById(playerId);
+    if (target == null || target.roomCode != host.lobby.id) {
+      _replyError(socket, 'That player is not in this lobby');
+      return;
+    }
+
+    final socketId = target.socketId;
+    if (socketId != null) {
+      final targetSocket = await socketService.getSocketById(socketId);
+      targetSocket?.send(
+        .server(.error('The host removed you from the lobby')),
+      );
+      targetSocket?.send(.server(.leaveLobby(host.lobby.id)));
+      await subscriptionManager.clear(socketId);
+      await socketService.removeSocketById(socketId);
+    }
+
+    _playerRemovalTimers.remove(playerId)?.cancel();
+    await lobbyService.removePlayerFromLobby(host.lobby.id, playerId);
+    await playerService.removePlayerById(playerId);
+    logger.info("Host ${host.player.id} removed $playerId");
+
+    // A kick during the countdown must not leave the lobby starting forever.
+    final lobby = await lobbyService.getLobbyById(host.lobby.id);
+    if (lobby != null && lobby.state == LobbyState.starting) {
+      _lobbyStartTimers.remove(lobby.id)?.cancel();
+      await lobbyService.updateLobby(lobby.copyWith(state: LobbyState.waiting));
+    }
+  }
+
+  Future<void> _handleCancelGame(WebSocketChannel socket) async {
+    final host = await _requireHost(socket);
+    if (host == null) return;
+
+    final lobby = host.lobby;
+    _lobbyStartTimers.remove(lobby.id)?.cancel();
+    _cancelPhaseTimer(lobby.id);
+    _currentTurnCompletions.remove(lobby.id);
+    _dealingCompletions.remove(lobby.id);
+
+    await gameService.removeGameById(lobby.id);
+
+    final reset = lobby.copyWith(
+      state: LobbyState.waiting,
+      players: lobby.players.map((p) => p.copyWith(isReady: false)).toList(),
+    );
+    for (final player in reset.players) {
+      await playerService.addPlayer(player);
+    }
+    await lobbyService.updateLobby(reset);
+    logger.info("Host ${host.player.id} cancelled the game in ${lobby.id}");
+  }
+
+  Future<void> _handlePlayAgain(WebSocketChannel socket) async {
+    final host = await _requireHost(socket);
+    if (host == null) return;
+
+    final lobby = host.lobby;
+    final game = await gameService.getGameById(lobby.id);
+    if (game == null || game.state != GameState.ended) {
+      _replyError(socket, 'That game is still running');
+      return;
+    }
+
+    final GameModel next;
+    try {
+      next = GameHelpers.createGameFromLobby(lobby);
+    } on ArgumentError catch (error) {
+      final message = error.message;
+      _replyError(
+        socket,
+        message is String ? message : 'Cannot start another game',
+      );
+      return;
+    }
+
+    _cancelPhaseTimer(lobby.id);
+    _currentTurnCompletions.remove(lobby.id);
+    _dealingCompletions.remove(lobby.id);
+
+    await gameService.updateGame(next);
+    await lobbyService.updateLobby(lobby.copyWith(state: LobbyState.running));
+    await _broadcastGameUpdate(next);
+    logger.info("Host ${host.player.id} started another game in ${lobby.id}");
+  }
+
   Future<void> _startGame(String lobbyId) async {
     final lobby = await lobbyService.getLobbyById(lobbyId);
     if (lobby == null) {
@@ -271,6 +400,16 @@ extension ServerActionHandlers on ServerHandler {
 
     await playerService.addPlayer(player);
     await lobbyService.addPlayerToLobby(lobby.id, player);
+
+    if (lobby.admin == null) {
+      // Re-read: `lobby` predates adding this player, so writing it back would
+      // drop them from the lobby.
+      final current = await lobbyService.getLobbyById(lobby.id);
+      if (current != null) {
+        await lobbyService.updateLobby(current.copyWith(admin: player.id));
+      }
+    }
+
     _subscribeToLobby(socket: socket, lobbyId: lobby.id);
 
     socket.send(.server(.joinLobby(player.nickname, lobby.id)));
@@ -356,6 +495,14 @@ extension ServerActionHandlers on ServerHandler {
 
     if (lobby.players.isEmpty) {
       await lobbyService.removeLobbyById(lobby.id);
+      return;
+    }
+
+    // Never leave a lobby without a host.
+    if (lobby.admin == player.id) {
+      await lobbyService.updateLobby(
+        lobby.copyWith(admin: lobby.players.first.id),
+      );
     }
   }
 }

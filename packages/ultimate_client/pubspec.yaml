@@ -26,6 +26,7 @@ dependencies:
     path: ../ultimate_shared
   collection: ^1.19.1
   logging: ^1.3.0
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
