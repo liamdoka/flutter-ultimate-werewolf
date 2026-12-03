@@ -1,25 +1,46 @@
 # Revival Plan
 
-Status as of 2026-12-03. Last push to GitHub: 2026-04-10. Last code change: 2026-04-10.
+Status as of 2026-12-03. Last push to GitHub: 2026-12-03 (after an
+8-month gap; the previous push was 2026-04-10).
+
+## Progress log
+
+**2026-12-03 — Phases 0-2 landed.**
+
+- Phase 0: the uncommitted UI layer is on `main` (PR #11), PR #9 is closed as
+  merged, the 9 stale branches are gone, README/CI/AGENTS.md added.
+- Phase 1: Flutter 3.50.1 / Dart 3.14, riverpod 3.5, freezed 4.0.1, build_runner
+  2.16, `custom_lint` removed in favour of the `riverpod_lint` plugin (PR #10).
+- Phase 2: the game loop now runs `dealing -> playing -> discussing -> voting ->
+  ended` with a winner, 2+ players, server-validated actions and votes, and a
+  single end-of-game message that reveals the cards.
+- Tests: 30 server tests, including a 3-client end-to-end game.
+
+Still open from Phase 2: an explicit error/feedback message in the protocol
+(invalid nickname, couldn't join, illegal action currently only reach a log).
+Phases 3-5 below are unchanged.
+
 
 ## TL;DR
 
-This does not need a rewrite. The architecture (shared freezed models, per-player
-game projection, Riverpod DI over swappable services) is sound, and 3.8k lines of
-Dart still analyze and build on the current Flutter SDK. Four things stop it from
-being playable:
+The revival is past the "does it even build" stage: the app builds on Flutter
+3.50, CI is green, and a complete game — deal, turn order, discussion, voting,
+winner — runs end to end with tests to prove it.
 
-1. **~1,300 lines of finished UI work are uncommitted on `main`**, plus PR #9 is
-   still open even though it is already merged locally. Highest-risk item by far.
-2. **The game cannot reach a winner.** Nothing ever sets `GameState.voting`, so the
-   state machine dead-ends in `discussing`.
-3. **3+ players is impossible.** The default deck holds 5 cards; a 3-player game
-   needs 6 and throws. The river also gets every leftover card instead of 3.
-4. **The hidden-information game trusts the client**, so a player can look at any
-   card, swap anyone's card, and vote for themselves.
+What is left is making it survive real players and shipping it:
 
-Fixing 2 and 3 is a day of work. Landing the uncommitted work is an hour. The
-upgrade path is verified end-to-end (see [Upgrade path](#upgrade-path-verified)).
+1. **Reconnects.** Player identity is still the socket id, so a locked phone or a
+   Wi-Fi blip removes that player from the game permanently. This is the biggest
+   risk for a phone-based party game.
+2. **Feedback.** Invalid nicknames, unknown lobbies and illegal actions are
+   logged server-side and never reach the player; the protocol has no error
+   message.
+3. **Deployment.** The server binds `localhost` and the client hardcodes
+   `ws://localhost:8080`; there is no hosted build.
+4. **Coverage.** 30 server tests, no client tests.
+
+Phases 3-5 cover exactly those. The progress log and the findings below record
+what has already been fixed.
 
 ---
 
@@ -93,16 +114,16 @@ engine.
 
 ### P0 — blocks play or risks losing work
 
-**P0-1. Unlanded work.** 790 uncommitted insertions on `main` + an open PR that is
+**P0-1. Unlanded work.** ✅ Fixed. 790 uncommitted insertions on `main` + an open PR that is
 already merged locally. One `git checkout .` and the UI layer is gone.
 
-**P0-2. No path out of `discussing`.**
+**P0-2. No path out of `discussing`.** ✅ Fixed.
 `packages/ultimate_server/lib/handlers/game_action_handlers.dart:381` `_advanceTurn`
 goes `playing → discussing` and stops. `_handleVotingComplete` exists but is only
 reachable from `_handleVote`, which the client can only send from the voting screen,
 which is only shown in `GameState.voting`. The game can never end.
 
-**P0-3. Deck math makes 3+ players impossible.**
+**P0-3. Deck math makes 3+ players impossible.** ✅ Fixed.
 `packages/ultimate_server/lib/utils/game_helpers.dart:37`:
 
 - `minCards = players.length + 3`, checked against `lobby.deck.length`, whose default
@@ -115,7 +136,7 @@ which is only shown in `GameState.voting`. The game can never end.
 - `deck.sublist(1)..insert(0, GameCard.bluSpy)` ignores whatever `deck[0]` is and
   always injects a Blu Spy, so the lobby deck cannot be configured meaningfully.
 
-**P0-4. The server trusts the client with hidden information.**
+**P0-4. The server trusts the client with hidden information.** ✅ Fixed.
 - `_handleCheckCard(socket, card)` (`:120`) displays the *card the client claims*
   it has. Medic/Scout checks are client-asserted.
 - No action is validated against `isPlayerTurn`, `state`, or the actor's card.
@@ -131,50 +152,49 @@ which is only shown in `GameState.voting`. The game can never end.
 
 ### P1 — correctness and robustness
 
-1. **Winner rule is wrong.** `game_helpers.dart:112` returns `Winner.team` if *any*
-   vote targets a Blu Spy. `game.md` says the *voted-out* player decides it: tally
-   the most-voted player, define tie behaviour.
-2. **Identity is the socket id.** `PlayerModel.id = socket.id`. Any disconnect
-   (phone locks, Wi-Fi blip) deletes the player, their cards go stale, and the turn
-   waits forever for a player who cannot return. For a phone-based party game this
-   is a guaranteed in-practice failure.
-3. **Self-selection bug in two places.** `game_screen.dart:313,343,356` and
-   `vote_widget.dart:46` filter with `p.id != player.nickname` /
-   `p.id != client.nickname` — comparing an id to a nickname, so the filter never
-   matches. You can target and vote for yourself.
-4. **Three sources of truth for discussion time.** `LobbyModel.discussionTime` = 90
-   (never read), `UltimateDurations.discussionTime` = 120, and the client timer
-   starts at the constant then overwrites itself from an unsent
-   `PlayerGameModel.discussionTimeRemaining`.
-5. **Dead fields.** `PlayerGameModel.actionInProgress`, `discussionTimeRemaining`,
-   `hasVoted` are only ever written by the client (`game_provider.dart:23-34`); the
-   server never sets them. `IPlayerService.setPlayerGame` / `_playerGames` are unused.
-   `GameState.voting` and `LobbyState.ended` are unreachable.
-6. **Crash on unexpected server action.** `client_provider.dart:136` throws
-   `UnimplementedError` for half the server→client actions. A single misrouted
-   message kills the client session instead of logging and ignoring.
-7. **No error channel.** Invalid nickname, duplicate nickname, lobby-not-found are
-   logged server-side and silently dropped. `ServerAction.unknown` is the only
-   "unknown" primitive; there is no `error` message type in `ActionModel`.
+1. **Winner rule** — ✅ fixed. It used to return `Winner.team` if *any* vote
+   targeted a Blu Spy. Now the majority-voted player decides; a tie or no votes
+   means the Blu Spy wins (game.md's "otherwise").
+2. **Identity is the socket id.** Still open. `PlayerModel.id = socket.id`, so a
+   disconnect deletes the player, their cards go stale, and the turn waits
+   forever. Phase 3.
+3. **Self-selection** — ✅ fixed. `game_screen.dart` and `vote_widget.dart`
+   compared `p.id` to a *nickname*, so the filter never matched and you could
+   target and vote for yourself. Both compare player ids now.
+4. **Discussion time sources** — ✅ the server now owns the deadline
+   (`GameModel.discussionEndsAt`, projected as `discussionTimeRemaining`).
+   `LobbyModel.discussionTime` is still unread and should be deleted or used.
+5. **Dead fields** — partly fixed. `actionInProgress` is gone;
+   `discussionTimeRemaining` and `hasVoted` are now set by the server.
+   `IPlayerService.setPlayerGame` / `_playerGames` are still unused, and
+   `LobbyState.ended` is still unreachable.
+6. **Crash on unexpected server action.** Still open. `client_provider.dart`
+   throws `UnimplementedError` for half the server→client actions, so one
+   misrouted message kills the client session instead of logging it.
+7. **No error channel.** Still open. Invalid nickname, duplicate nickname and
+   lobby-not-found are logged server-side and silently dropped. There is no
+   `error` message in `ActionModel`.
 8. **`MockGameService.streamGameById`** passes `onListen: () => _games`
    (`mock_game_service.dart`) — a no-op expression, and the stream is unused.
 
 ### P2 — hygiene and developer experience
 
-- **`AGENTS.md` is actively wrong**: `dart run build_runner build
+_✅ = fixed in the 2026-12-03 work._
+
+- ✅ **`AGENTS.md` is actively wrong**: `dart run build_runner build
   --delete-conflicting-outputs` at the root writes **0 outputs** (build_runner
   builds the package you're in; a workspace root with no builders does nothing).
   The flag was also removed in build_runner 2.16.
-- **`lints.yaml` at the root is inert** — the analyzer only reads
+- ✅ **`lints.yaml` at the root is inert** — the analyzer only reads
   `analysis_options.yaml`. Also, only `ultimate_client` has one; `ultimate_shared`
   and `ultimate_server` fall back to defaults, which is why generated files were
   flagged during analysis.
-- `uuid` is used in `ultimate_shared/lib/utils/id.dart` but declared only in the
+- ✅ `uuid` is used in `ultimate_shared/lib/utils/id.dart` but declared only in the
   client.
-- 7 `print` calls in the client where the server uses `package:logging`.
+- ✅ 7 `print` calls in the client where the server uses `package:logging`.
 - `AppScaffold` no longer scrolls (`SingleChildScrollView` removed) while screens are
   unbounded `Column`s — overflow on small phones / landscape.
-- No `README.md`, no LICENSE, no CONTRIBUTING, no PR template.
+- ✅ No `README.md`, no LICENSE, no CONTRIBUTING, no PR template.
 - Generated files are committed (fine, keep it) but must be regenerated per package.
 
 ---
