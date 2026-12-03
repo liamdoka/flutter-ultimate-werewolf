@@ -19,7 +19,7 @@ final class LobbyProvider extends $NotifierProvider<Lobby, LobbyModel> {
         argument: null,
         retry: null,
         name: r'lobbyProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -40,13 +40,13 @@ final class LobbyProvider extends $NotifierProvider<Lobby, LobbyModel> {
   }
 }
 
-String _$lobbyHash() => r'18d6e1d1bbee0857dd9ed85394b5a62fe85ea132';
+String _$lobbyHash() => r'e05faa00cc9990e07b91f6a2b90fb287401b2eb2';
 
 abstract class _$Lobby extends $Notifier<LobbyModel> {
   LobbyModel build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<LobbyModel, LobbyModel>;
     final element =
         ref.element
@@ -56,6 +56,6 @@ abstract class _$Lobby extends $Notifier<LobbyModel> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

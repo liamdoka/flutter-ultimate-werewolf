@@ -17,8 +17,8 @@ linter:
 
 analyzer:
   exclude:
-    - "*.g.dart"
-    - "*.freezed.dart"
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
   language:
     strict-casts: true
     strict-inference: true

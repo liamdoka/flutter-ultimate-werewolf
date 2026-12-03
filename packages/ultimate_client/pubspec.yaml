@@ -6,33 +6,36 @@ version: 0.1.0
 resolution: workspace
 
 environment:
-  sdk: ^3.11.2
+  sdk: ^3.14.0
 
 dependencies:
   flutter:
     sdk: flutter
-  auto_route: ^11.1.0
+  auto_route: ^11.2.0
   http: ^1.5.0
-  google_fonts: ^8.0.2
+  # 9.x depends on the standalone material_ui package, whose TextTheme is not
+  # assignable to Flutter's. Pin 8.x until the app migrates to material_ui, or
+  # self-host the Grenze font and drop this dependency.
+  google_fonts: ^8.2.1
   web_socket_channel: ^3.0.3
-  uuid: ^4.5.1
+  uuid: ^4.6.0
   freezed_annotation: ^3.1.0
-  flutter_riverpod: ^3.0.3
-  riverpod_annotation: ^4.0.0
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
   ultimate_shared:
     path: ../ultimate_shared
   collection: ^1.19.1
+  logging: ^1.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  build_runner: ^2.7.1
-  auto_route_generator: ^10.2.5
-  freezed: ^3.2.3
-  riverpod_generator: ^4.0.0+1
-  custom_lint: ^0.8.0
-  riverpod_lint: ^3.0.3
+  build_runner: ^2.16.0
+  auto_route_generator: ^10.6.0
+  freezed: ^4.0.1
+  riverpod_generator: ^4.0.10
+  riverpod_lint: ^3.2.0
 
 flutter:
   uses-material-design: true

@@ -5,7 +5,9 @@ import 'package:ultimate_shared/utils/id.dart';
 
 part 'lobby_provider.g.dart';
 
-@riverpod
+// Session-scoped: `clientProvider` (keepAlive) reads this notifier, so it must
+// share the same lifetime.
+@Riverpod(keepAlive: true)
 class Lobby extends _$Lobby {
   @override
   LobbyModel build() {

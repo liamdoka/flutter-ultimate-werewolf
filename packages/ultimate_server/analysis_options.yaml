@@ -1,5 +1,10 @@
 include: package:lints/recommended.yaml
 
+# Riverpod's lint rules run through the analysis server plugin protocol
+# (formerly custom_lint). See https://pub.dev/packages/riverpod_lint.
+plugins:
+  riverpod_lint: ^3.2.0
+
 linter:
   rules:
     - always_use_package_imports
@@ -17,11 +22,9 @@ linter:
 
 analyzer:
   exclude:
-    - "*.g.dart"
-    - "*.freezed.dart"
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
   language:
     strict-casts: true
     strict-inference: true
     strict-raw-types: true
-  plugins:
-    - custom_lint

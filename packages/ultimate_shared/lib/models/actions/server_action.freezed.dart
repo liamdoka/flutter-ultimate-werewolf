@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'server_action.dart';
@@ -9,6 +9,7 @@ part of 'server_action.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 ServerAction _$ServerActionFromJson(
@@ -70,7 +71,7 @@ mixin _$ServerAction {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerAction);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerAction);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -79,7 +80,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'ServerAction()';
+    return 'ServerAction()';
 }
 
 
@@ -261,7 +262,7 @@ return unknown();case _:
 @JsonSerializable()
 
 class ServerCreateLobby implements ServerAction {
-  const ServerCreateLobby(this.nickname, {final  String? $type}): $type = $type ?? 'createLobby';
+  const ServerCreateLobby(this.nickname, { String? $type}): $type = $type ?? 'createLobby';
   factory ServerCreateLobby.fromJson(Map<String, dynamic> json) => _$ServerCreateLobbyFromJson(json);
 
  final  String nickname;
@@ -283,16 +284,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerCreateLobby&&(identical(other.nickname, nickname) || other.nickname == nickname));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerCreateLobby&&(identical(other.nickname, nickname) || other.nickname == nickname));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nickname);
+int get hashCode {
+    return Object.hash(runtimeType,nickname);
+}
 
 @override
 String toString() {
-  return 'ServerAction.createLobby(nickname: $nickname)';
+    return 'ServerAction.createLobby(nickname: $nickname)';
 }
 
 
@@ -334,7 +337,7 @@ as String,
 @JsonSerializable()
 
 class ServerJoinLobby implements ServerAction {
-  const ServerJoinLobby(this.nickname, this.roomCode, {final  String? $type}): $type = $type ?? 'joinLobby';
+  const ServerJoinLobby(this.nickname, this.roomCode, { String? $type}): $type = $type ?? 'joinLobby';
   factory ServerJoinLobby.fromJson(Map<String, dynamic> json) => _$ServerJoinLobbyFromJson(json);
 
  final  String nickname;
@@ -357,16 +360,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerJoinLobby&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.roomCode, roomCode) || other.roomCode == roomCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerJoinLobby&&(identical(other.nickname, nickname) || other.nickname == nickname)&&(identical(other.roomCode, roomCode) || other.roomCode == roomCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nickname,roomCode);
+int get hashCode {
+    return Object.hash(runtimeType,nickname,roomCode);
+}
 
 @override
 String toString() {
-  return 'ServerAction.joinLobby(nickname: $nickname, roomCode: $roomCode)';
+    return 'ServerAction.joinLobby(nickname: $nickname, roomCode: $roomCode)';
 }
 
 
@@ -409,7 +414,7 @@ as String,
 @JsonSerializable()
 
 class ServerUpdateNickname implements ServerAction {
-  const ServerUpdateNickname(this.nickname, {final  String? $type}): $type = $type ?? 'updateNickname';
+  const ServerUpdateNickname(this.nickname, { String? $type}): $type = $type ?? 'updateNickname';
   factory ServerUpdateNickname.fromJson(Map<String, dynamic> json) => _$ServerUpdateNicknameFromJson(json);
 
  final  String nickname;
@@ -431,16 +436,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerUpdateNickname&&(identical(other.nickname, nickname) || other.nickname == nickname));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerUpdateNickname&&(identical(other.nickname, nickname) || other.nickname == nickname));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nickname);
+int get hashCode {
+    return Object.hash(runtimeType,nickname);
+}
 
 @override
 String toString() {
-  return 'ServerAction.updateNickname(nickname: $nickname)';
+    return 'ServerAction.updateNickname(nickname: $nickname)';
 }
 
 
@@ -482,7 +489,7 @@ as String,
 @JsonSerializable()
 
 class ServerSetReady implements ServerAction {
-  const ServerSetReady(this.isReady, {final  String? $type}): $type = $type ?? 'setReady';
+  const ServerSetReady(this.isReady, { String? $type}): $type = $type ?? 'setReady';
   factory ServerSetReady.fromJson(Map<String, dynamic> json) => _$ServerSetReadyFromJson(json);
 
  final  bool isReady;
@@ -504,16 +511,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerSetReady&&(identical(other.isReady, isReady) || other.isReady == isReady));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerSetReady&&(identical(other.isReady, isReady) || other.isReady == isReady));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,isReady);
+int get hashCode {
+    return Object.hash(runtimeType,isReady);
+}
 
 @override
 String toString() {
-  return 'ServerAction.setReady(isReady: $isReady)';
+    return 'ServerAction.setReady(isReady: $isReady)';
 }
 
 
@@ -555,7 +564,7 @@ as bool,
 @JsonSerializable()
 
 class ServerLeaveLobby implements ServerAction {
-  const ServerLeaveLobby(this.roomCode, {final  String? $type}): $type = $type ?? 'leaveLobby';
+  const ServerLeaveLobby(this.roomCode, { String? $type}): $type = $type ?? 'leaveLobby';
   factory ServerLeaveLobby.fromJson(Map<String, dynamic> json) => _$ServerLeaveLobbyFromJson(json);
 
  final  String roomCode;
@@ -577,16 +586,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerLeaveLobby&&(identical(other.roomCode, roomCode) || other.roomCode == roomCode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerLeaveLobby&&(identical(other.roomCode, roomCode) || other.roomCode == roomCode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,roomCode);
+int get hashCode {
+    return Object.hash(runtimeType,roomCode);
+}
 
 @override
 String toString() {
-  return 'ServerAction.leaveLobby(roomCode: $roomCode)';
+    return 'ServerAction.leaveLobby(roomCode: $roomCode)';
 }
 
 
@@ -628,7 +639,7 @@ as String,
 @JsonSerializable()
 
 class ServerUpdateLobby implements ServerAction {
-  const ServerUpdateLobby(this.lobby, {final  String? $type}): $type = $type ?? 'updateLobby';
+  const ServerUpdateLobby(this.lobby, { String? $type}): $type = $type ?? 'updateLobby';
   factory ServerUpdateLobby.fromJson(Map<String, dynamic> json) => _$ServerUpdateLobbyFromJson(json);
 
  final  LobbyModel lobby;
@@ -650,16 +661,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerUpdateLobby&&(identical(other.lobby, lobby) || other.lobby == lobby));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerUpdateLobby&&(identical(other.lobby, lobby) || other.lobby == lobby));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,lobby);
+int get hashCode {
+    return Object.hash(runtimeType,lobby);
+}
 
 @override
 String toString() {
-  return 'ServerAction.updateLobby(lobby: $lobby)';
+    return 'ServerAction.updateLobby(lobby: $lobby)';
 }
 
 
@@ -710,7 +723,7 @@ $LobbyModelCopyWith<$Res> get lobby {
 @JsonSerializable()
 
 class ServerSyncLobby implements ServerAction {
-  const ServerSyncLobby({final  String? $type}): $type = $type ?? 'syncLobby';
+  const ServerSyncLobby({ String? $type}): $type = $type ?? 'syncLobby';
   factory ServerSyncLobby.fromJson(Map<String, dynamic> json) => _$ServerSyncLobbyFromJson(json);
 
 
@@ -727,7 +740,7 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerSyncLobby);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerSyncLobby);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -736,7 +749,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'ServerAction.syncLobby()';
+    return 'ServerAction.syncLobby()';
 }
 
 
@@ -749,7 +762,7 @@ String toString() {
 @JsonSerializable()
 
 class ServerUnknown implements ServerAction {
-  const ServerUnknown({final  String? $type}): $type = $type ?? 'unknown';
+  const ServerUnknown({ String? $type}): $type = $type ?? 'unknown';
   factory ServerUnknown.fromJson(Map<String, dynamic> json) => _$ServerUnknownFromJson(json);
 
 
@@ -766,7 +779,7 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerUnknown);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ServerUnknown);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -775,7 +788,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'ServerAction.unknown()';
+    return 'ServerAction.unknown()';
 }
 
 

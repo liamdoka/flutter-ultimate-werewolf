@@ -1,3 +1,4 @@
+import 'package:logging/logging.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:ultimate_client/domain/game_provider.dart';
 import 'package:ultimate_client/domain/lobby/lobby_provider.dart';
@@ -19,6 +20,8 @@ class Client extends _$Client {
   static const _defaultUrl = 'ws://localhost:8080';
   static const _maxRetries = 5;
   static const _retryDelay = Duration(seconds: 2);
+
+  static final _log = Logger('Client');
 
   int _retryCount = 0;
 
@@ -43,26 +46,26 @@ class Client extends _$Client {
   }
 
   void _handleError(Object error) {
-    print("WebSocket error: $error");
+    _log.warning('WebSocket error: $error');
     state = state.copyWith(connectionState: ConnectionState.disconnected);
     _attemptReconnect();
   }
 
   void _handleDisconnect() {
-    print("WebSocket disconnected");
+    _log.info('WebSocket disconnected');
     state = state.copyWith(connectionState: ConnectionState.disconnected);
     _attemptReconnect();
   }
 
   Future<void> _attemptReconnect() async {
     if (_retryCount >= _maxRetries) {
-      print("Max reconnection attempts reached");
+      _log.severe('Max reconnection attempts reached');
       return;
     }
 
     _retryCount++;
     state = state.copyWith(connectionState: ConnectionState.reconnecting);
-    print("Attempting to reconnect ($_retryCount/$_maxRetries)...");
+    _log.info('Attempting to reconnect ($_retryCount/$_maxRetries)...');
 
     final delay = _retryDelay * _retryCount;
     await Future<void>.delayed(delay);
@@ -94,7 +97,7 @@ class Client extends _$Client {
   }
 
   void _handleServerAction(ServerAction action) {
-    print("Received: $action");
+    _log.fine('Received: $action');
 
     switch (action) {
       case ServerUpdateLobby(:final lobby):
@@ -121,7 +124,7 @@ class Client extends _$Client {
   }
 
   void _handleGameAction(GameAction action) {
-    print("Received: $action");
+    _log.fine('Received: $action');
     final gameNotifier = ref.read(gameProvider.notifier);
 
     switch (action) {
@@ -153,7 +156,7 @@ class Client extends _$Client {
   }
 
   void _handleClientAction(ClientAction action) {
-    print("Received: $action");
+    _log.fine('Received: $action');
 
     switch (action) {
       case ClientChangeNickname(:final nickname):

@@ -19,7 +19,7 @@ final class GameProvider extends $NotifierProvider<Game, PlayerGameModel> {
         argument: null,
         retry: null,
         name: r'gameProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -40,13 +40,13 @@ final class GameProvider extends $NotifierProvider<Game, PlayerGameModel> {
   }
 }
 
-String _$gameHash() => r'4e0adf879d6942444d21ca4f9831531d1044ead1';
+String _$gameHash() => r'a56026d0e138f05bd3b390208a205d37705a2580';
 
 abstract class _$Game extends $Notifier<PlayerGameModel> {
   PlayerGameModel build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PlayerGameModel, PlayerGameModel>;
     final element =
         ref.element
@@ -56,6 +56,6 @@ abstract class _$Game extends $Notifier<PlayerGameModel> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

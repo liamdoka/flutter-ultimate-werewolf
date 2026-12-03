@@ -5,7 +5,9 @@ import 'package:ultimate_shared/models/game_model.dart';
 
 part 'game_provider.g.dart';
 
-@riverpod
+// Session-scoped: `clientProvider` (keepAlive) reads this notifier, so it must
+// share the same lifetime.
+@Riverpod(keepAlive: true)
 class Game extends _$Game {
   @override
   PlayerGameModel build() {

@@ -40,13 +40,13 @@ final class ClientProvider extends $NotifierProvider<Client, ClientModel> {
   }
 }
 
-String _$clientHash() => r'304d17ae5c5ed48d06c062e3d84ba1a8c9d41f0c';
+String _$clientHash() => r'69fe5dc78bcb7dbc9ae8741a0972e1d6e3c3d18d';
 
 abstract class _$Client extends $Notifier<ClientModel> {
   ClientModel build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ClientModel, ClientModel>;
     final element =
         ref.element
@@ -56,6 +56,6 @@ abstract class _$Client extends $Notifier<ClientModel> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

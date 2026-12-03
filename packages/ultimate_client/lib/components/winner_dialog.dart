@@ -28,9 +28,8 @@ class WinnerDialog extends StatelessWidget {
             const SizedBox(height: Spacing.md),
             Text(
               isTeamWin ? "Team Wins!" : "Blu Spy Wins!",
-              style: Theme.of(
-                context,
-              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineMedium
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: Spacing.lg),
             if (onPlayAgain != null)
