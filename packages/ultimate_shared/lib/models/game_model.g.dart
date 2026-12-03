@@ -94,6 +94,10 @@ _PlayerGameModel _$PlayerGameModelFromJson(Map<String, dynamic> json) =>
           $enumDecodeNullable(_$GameStateEnumMap, json['state']) ??
           GameState.dealing,
       isPlayerTurn: json['isPlayerTurn'] as bool? ?? false,
+      actionInProgress: json['actionInProgress'] as bool? ?? false,
+      discussionTimeRemaining:
+          (json['discussionTimeRemaining'] as num?)?.toInt() ?? 0,
+      hasVoted: json['hasVoted'] as bool? ?? false,
       winner: $enumDecodeNullable(_$WinnerEnumMap, json['winner']),
     );
 
@@ -108,6 +112,9 @@ Map<String, dynamic> _$PlayerGameModelToJson(
   'riverCards': instance.riverCards.map((e) => _$GameCardEnumMap[e]!).toList(),
   'state': _$GameStateEnumMap[instance.state]!,
   'isPlayerTurn': instance.isPlayerTurn,
+  'actionInProgress': instance.actionInProgress,
+  'discussionTimeRemaining': instance.discussionTimeRemaining,
+  'hasVoted': instance.hasVoted,
   'winner': _$WinnerEnumMap[instance.winner],
 };
 

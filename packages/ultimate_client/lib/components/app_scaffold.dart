@@ -12,7 +12,7 @@ class AppScaffold extends StatelessWidget {
         alignment: Alignment.center,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: BoxSizes.xxl),
-          child: SingleChildScrollView(child: child),
+          child: child,
         ),
       ),
     );
