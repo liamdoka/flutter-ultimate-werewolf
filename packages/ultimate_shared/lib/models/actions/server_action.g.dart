@@ -97,6 +97,30 @@ Map<String, dynamic> _$ServerIdentifyToJson(ServerIdentify instance) =>
       'runtimeType': instance.$type,
     };
 
+ServerKickPlayer _$ServerKickPlayerFromJson(Map<String, dynamic> json) =>
+    ServerKickPlayer(
+      json['playerId'] as String,
+      $type: json['runtimeType'] as String?,
+    );
+
+Map<String, dynamic> _$ServerKickPlayerToJson(ServerKickPlayer instance) =>
+    <String, dynamic>{
+      'playerId': instance.playerId,
+      'runtimeType': instance.$type,
+    };
+
+ServerCancelGame _$ServerCancelGameFromJson(Map<String, dynamic> json) =>
+    ServerCancelGame($type: json['runtimeType'] as String?);
+
+Map<String, dynamic> _$ServerCancelGameToJson(ServerCancelGame instance) =>
+    <String, dynamic>{'runtimeType': instance.$type};
+
+ServerPlayAgain _$ServerPlayAgainFromJson(Map<String, dynamic> json) =>
+    ServerPlayAgain($type: json['runtimeType'] as String?);
+
+Map<String, dynamic> _$ServerPlayAgainToJson(ServerPlayAgain instance) =>
+    <String, dynamic>{'runtimeType': instance.$type};
+
 ServerError _$ServerErrorFromJson(Map<String, dynamic> json) => ServerError(
   json['message'] as String,
   $type: json['runtimeType'] as String?,

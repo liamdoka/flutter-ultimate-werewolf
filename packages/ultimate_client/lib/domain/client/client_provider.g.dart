@@ -10,27 +10,27 @@ part of 'client_provider.dart';
 // ignore_for_file: type=lint, type=warning
 /// This device's player id.
 ///
-/// Stable for the app session so a dropped connection can be resumed. It is
-/// not persisted yet: reloading the app starts a new identity. Persisting it
-/// (shared_preferences) is the follow-up once reconnect is proven in play.
+/// [main] overrides this with the id persisted in shared_preferences so a
+/// reload, not just a dropped socket, resumes the same seat. The default is a
+/// fresh id for tests and previews.
 
 @ProviderFor(playerIdentity)
 final playerIdentityProvider = PlayerIdentityProvider._();
 
 /// This device's player id.
 ///
-/// Stable for the app session so a dropped connection can be resumed. It is
-/// not persisted yet: reloading the app starts a new identity. Persisting it
-/// (shared_preferences) is the follow-up once reconnect is proven in play.
+/// [main] overrides this with the id persisted in shared_preferences so a
+/// reload, not just a dropped socket, resumes the same seat. The default is a
+/// fresh id for tests and previews.
 
 final class PlayerIdentityProvider
     extends $FunctionalProvider<String, String, String>
     with $Provider<String> {
   /// This device's player id.
   ///
-  /// Stable for the app session so a dropped connection can be resumed. It is
-  /// not persisted yet: reloading the app starts a new identity. Persisting it
-  /// (shared_preferences) is the follow-up once reconnect is proven in play.
+  /// [main] overrides this with the id persisted in shared_preferences so a
+  /// reload, not just a dropped socket, resumes the same seat. The default is a
+  /// fresh id for tests and previews.
   PlayerIdentityProvider._()
     : super(
         from: null,
@@ -97,7 +97,7 @@ final class ClientProvider extends $NotifierProvider<Client, ClientModel> {
   }
 }
 
-String _$clientHash() => r'7faf27ce340e5bf07fed9b3123609066f4dab85b';
+String _$clientHash() => r'90fa33d2da9fe483fccd4e8cbf4b1afab7e0660d';
 
 abstract class _$Client extends $Notifier<ClientModel> {
   ClientModel build();

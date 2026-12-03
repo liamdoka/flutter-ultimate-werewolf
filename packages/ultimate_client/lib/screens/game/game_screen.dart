@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ultimate_client/components/card_reveal_widget.dart';
 import 'package:ultimate_client/components/timer_widget.dart';
 import 'package:ultimate_client/components/vote_widget.dart';
-import 'package:ultimate_client/components/winner_dialog.dart';
 import 'package:ultimate_client/constants/sizes.dart';
 import 'package:ultimate_client/domain/client/client_provider.dart';
 import 'package:ultimate_client/domain/game_provider.dart';
@@ -18,6 +17,7 @@ import 'package:ultimate_shared/models/game_card.dart';
 import 'package:ultimate_shared/models/game_model.dart';
 import 'package:ultimate_shared/models/lobby_model.dart';
 import 'package:ultimate_shared/models/actions/game_action.dart';
+import 'package:ultimate_shared/models/actions/server_action.dart';
 
 @RoutePage()
 class GameScreen extends ConsumerStatefulWidget {
@@ -28,8 +28,6 @@ class GameScreen extends ConsumerStatefulWidget {
 }
 
 class _GameScreenState extends ConsumerState<GameScreen> {
-  bool _winnerDialogShown = false;
-
   @override
   Widget build(BuildContext context) {
     final client = ref.watch(clientProvider);
@@ -41,19 +39,6 @@ class _GameScreenState extends ConsumerState<GameScreen> {
       return const SizedBox.shrink();
     }
 
-    if (game.state == GameState.ended &&
-        game.winner != null &&
-        !_winnerDialogShown) {
-      _winnerDialogShown = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        showDialog<void>(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => WinnerDialog(winner: game.winner!),
-        );
-      });
-    }
-
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -62,10 +47,28 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             spacing: BigSpacing.lg,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                "Ultimate Werewolf",
-                style: context.fonts.headlineLarge,
-                textAlign: TextAlign.center,
+              Row(
+                children: [
+                  const Spacer(),
+                  Expanded(
+                    flex: 4,
+                    child: Text(
+                      "Ultimate Werewolf",
+                      style: context.fonts.headlineLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  SizedBox(
+                    width: 48,
+                    child: lobby.admin == ref.watch(playerProvider).id
+                        ? IconButton(
+                            tooltip: 'Game options',
+                            icon: const Icon(Icons.more_horiz),
+                            onPressed: () => _showHostOptions(context, ref),
+                          )
+                        : null,
+                  ),
+                ],
               ),
               _buildGameStateBanner(context, game.state),
               Expanded(
@@ -107,6 +110,33 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         ),
       ),
     );
+  }
+
+  /// Host-only controls. Currently just "end the game and go back", which is
+  /// the escape hatch when a game cannot be finished.
+  Future<void> _showHostOptions(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("End this game?"),
+        content: const Text("Everyone goes back to the lobby."),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text("Keep playing"),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text("End game"),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+    ref
+        .read(clientProvider.notifier)
+        .sendServerAction(const ServerAction.cancelGame());
   }
 
   Widget _buildGameStateBanner(BuildContext context, GameState state) {
@@ -482,12 +512,28 @@ class _GameScreenState extends ConsumerState<GameScreen> {
     PlayerGameModel game,
     LobbyModel lobby,
   ) {
+    final isHost = lobby.admin == ref.watch(playerProvider).id;
+
     return Column(
       children: [
         Text(
           game.winner == Winner.team ? "Team Wins!" : "Blu Spy Wins!",
           style: context.fonts.displayMedium,
         ),
+        const SizedBox(height: Spacing.md),
+        if (isHost)
+          FilledButton.icon(
+            onPressed: () => ref
+                .read(clientProvider.notifier)
+                .sendServerAction(const ServerAction.playAgain()),
+            icon: const Icon(Icons.replay),
+            label: const Text("Play again"),
+          )
+        else
+          Text(
+            "Waiting for the host to start another game…",
+            style: context.fonts.bodyMedium,
+          ),
         const SizedBox(height: Spacing.lg),
         Expanded(
           child: SingleChildScrollView(
@@ -518,7 +564,14 @@ class _RevealedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CardRevealWidget(card: card);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(nickname, style: context.fonts.titleSmall),
+        const SizedBox(height: Spacing.xs),
+        CardRevealWidget(card: card),
+      ],
+    );
   }
 }
 

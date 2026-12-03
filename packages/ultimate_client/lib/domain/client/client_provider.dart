@@ -21,14 +21,17 @@ part 'client_provider.g.dart';
 
 /// This device's player id.
 ///
-/// Stable for the app session so a dropped connection can be resumed. It is
-/// not persisted yet: reloading the app starts a new identity. Persisting it
-/// (shared_preferences) is the follow-up once reconnect is proven in play.
+/// [main] overrides this with the id persisted in shared_preferences so a
+/// reload, not just a dropped socket, resumes the same seat. The default is a
+/// fresh id for tests and previews.
 @Riverpod(keepAlive: true)
 String playerIdentity(Ref ref) => const Uuid().v4();
 
 @Riverpod(keepAlive: true)
 class Client extends _$Client {
+  /// Where the persistent player id lives in shared_preferences.
+  static const playerIdKey = 'ultimate.player_id';
+
   static const _defaultUrl = 'ws://localhost:8080';
   static const _maxRetries = 5;
   static const _retryDelay = Duration(seconds: 2);
@@ -143,6 +146,13 @@ class Client extends _$Client {
     router.navigate(route);
   }
 
+  /// The host can end a game; everyone goes back to the lobby.
+  void _leaveGameIfShowing() {
+    final router = ref.read(appRouterProvider);
+    if (router.current.name != const GameRoute().routeName) return;
+    router.replaceAll([const LobbyRoute()]);
+  }
+
   void _handleServerAction(ServerAction action) {
     _log.fine('Received: $action');
 
@@ -151,6 +161,8 @@ class Client extends _$Client {
         ref.read(lobbyProvider.notifier).setLobby(lobby);
         if (lobby.state == LobbyState.running) {
           _goTo(const GameRoute());
+        } else {
+          _leaveGameIfShowing();
         }
 
       case ServerJoinLobby(:final nickname, :final roomCode):
@@ -165,6 +177,9 @@ class Client extends _$Client {
         state = state.copyWith(error: message);
 
       case ServerIdentify():
+      case ServerKickPlayer():
+      case ServerCancelGame():
+      case ServerPlayAgain():
       case ServerCreateLobby():
       case ServerSyncLobby():
       case ServerUnknown():
